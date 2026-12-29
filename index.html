@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B090E" />
+  <title>Elite Glam Studio &amp; Designer Boutique — Guntur</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <div class="crown-badge" id="brandLogoBox">
+        <img src="./assets/logo.png" alt="Elite Glam Logo" onerror="this.remove(); document.getElementById('fallbackCrownSvg').style.display='block';" />
+        <svg id="fallbackCrownSvg" style="display:none;" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 17L5 8L9.5 12L12 5L14.5 12L19 8L21 17H3Z" fill="#F3D36B" stroke="#D4AF37" stroke-width="1.4" stroke-linejoin="round"/>
+          <rect x="4" y="18.5" width="16" height="2.2" rx="1.1" fill="#D4AF37"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">ELITE GLAM STUDIO</div>
+        <div class="brand-sub" id="syncStatusLabel"><span class="sync-dot demo"></span>Demo Mode</div>
+      </div>
+    </div>
+    <button class="pill-btn" id="langToggleBtn" type="button">English</button>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container">
+    <div class="install-banner" id="installBanner">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#F3D36B;" data-i18n="installTitle">యాప్ ఇన్‌స్టాల్ చేయండి</div>
+        <div style="font-size:11.5px;color:#B6ACC7;" data-i18n="installSub">హోమ్ స్క్రీన్‌లో సేవ్ చేసుకోండి</div>
+      </div>
+      <button class="pill-btn" id="installBtn" type="button" data-i18n="installBtn">ఇన్‌స్టాల్</button>
+    </div>
+
+    <!-- TAB 1: HOME + REAL GALLERY + SMART BRIDAL PACKAGE CALCULATOR -->
+    <section class="tab-section active" id="tab-home">
+      <div class="card hero-card">
+        <div class="hero-tag" data-i18n="ladiesOnly">👑 మహిళలకు మాత్రమే • 3-in-1 రాయల్ స్టూడియో • గుంటూరు</div>
+        <h1 class="hero-title" data-i18n="heroTitle">Elite Glam Studio &amp; Designer Boutique</h1>
+        <p class="hero-desc" data-i18n="heroAddress">శ్యామల నగర్, అబ్దుల్ కలాం షాదీఖానా దగ్గర, గుంటూరు</p>
+        <div class="btn-row">
+          <a class="btn btn-whatsapp" id="waBookPrimary" href="#" target="_blank" rel="noopener">
+            💬 <span data-i18n="bookNow">WhatsApp బుకింగ్</span>
+          </a>
+          <button class="btn btn-gold" type="button" onclick="switchTab('loyalty')">
+            👑 <span data-i18n="myCard">నా VIP కార్డ్</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Real Work Gallery -->
+      <div class="section-title" data-i18n="galleryTitle">✨ మా రియల్ వర్క్ &amp; 3 విభాగాలు</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <!-- Smart Bridal & Festival Package Calculator -->
+      <div class="card">
+        <div class="section-title" data-i18n="pkgTitle">💍 స్మార్ట్ బ్రైడల్ &amp; ఫెస్టివల్ ప్యాకేజీ క్యాలిక్యులేటర్</div>
+        <p style="font-size:12px;color:#B6ACC7;margin-bottom:10px;" data-i18n="pkgSub">
+          3 విభాగాల (పార్లర్ + టైలరింగ్ + జ్యువెలరీ) నుండి ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్ లభిస్తుంది!
+        </p>
+        <div class="pkg-list" id="pkgList"></div>
+        <div class="pkg-summary" id="pkgSummary">
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <span data-i18n="estTotal">అంచనా మొత్తం:</span>
+            <strong style="color:#F3D36B;font-size:17px;" id="pkgFinalAmt">₹0</strong>
+          </div>
+          <div style="font-size:11.5px;color:#34D399;margin-top:3px;" id="pkgDiscountNote"></div>
+        </div>
+        <a class="btn btn-whatsapp" id="pkgWaBtn" href="#" target="_blank" rel="noopener" style="width:100%;">
+          💬 <span data-i18n="pkgWaBtn">ఈ ప్యాకేజీ WhatsApp లో బుక్ చేయండి</span>
+        </a>
+      </div>
+
+      <div class="card" style="text-align:center;font-size:12.5px;color:#B6ACC7;">
+        📞 <strong style="color:#F3D36B;">+91 6302682115</strong> &nbsp;|&nbsp; <strong style="color:#F3D36B;">+91 7013644335</strong>
+      </div>
+    </section>
+
+    <!-- TAB 2: LOYALTY & PREPAID WALLET -->
+    <section class="tab-section" id="tab-loyalty">
+      <div class="card">
+        <div class="section-title" data-i18n="loyaltyTitle">👑 5-స్టాంప్ రాయల్ లాయల్టీ &amp; వాలెట్</div>
+        <p style="font-size:12.5px;color:#B6ACC7;margin-bottom:12px;" data-i18n="loyaltySub">
+          పార్లర్, టైలరింగ్ లేదా జ్యువెలరీ — ఏ సేవ తీసుకున్నా స్టాంప్స్ &amp; ప్రీపెయిడ్ బ్యాలెన్స్ చెక్ చేసుకోండి.
+        </p>
+        <div class="form-group">
+          <label for="loyaltyPhone" data-i18n="phoneLabel">మొబైల్ నంబర్ (10 అంకెలు)</label>
+          <input type="tel" id="loyaltyPhone" maxlength="10" placeholder="ఉదా: 9848012345" />
+        </div>
+        <button class="btn btn-gold" style="width:100%;" id="checkLoyaltyBtn" type="button" data-i18n="checkCardBtn">
+          🔍 నా కార్డ్ చెక్ చేయి
+        </button>
+
+        <div id="loyaltyResult" class="hidden">
+          <div class="loyalty-banner">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:16px;font-weight:800;color:#FFF;" id="lcName">Customer</div>
+                <div style="font-size:12px;color:#C5A3FF;" id="lcPhone"></div>
+              </div>
+              <span class="mini-badge" id="lcLastWing">All 3 Wings</span>
+            </div>
+            <div class="stamps-row" id="stampsGrid"></div>
+            <div style="text-align:center;font-size:13px;font-weight:700;color:#F3D36B;" id="lcRewardMsg"></div>
+            <div class="wallet-box">
+              <div>
+                <div style="font-size:11.5px;color:#B6ACC7;" data-i18n="prepaidBalance">ప్రీపెయిడ్ వాలెట్ బ్యాలెన్స్</div>
+                <div style="font-size:11px;color:#34D399;" id="lcLastVisit"></div>
+              </div>
+              <div class="wallet-amount" id="lcWallet">₹0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TAILORING TRACKER -->
+    <section class="tab-section" id="tab-track">
+      <div class="card">
+        <div class="section-title" data-i18n="trackTitle">🧵 లైవ్ టైలరింగ్ ఆర్డర్ ట్రాకర్</div>
+        <p style="font-size:12.5px;color:#B6ACC7;margin-bottom:12px;" data-i18n="trackSub">
+          మీ బ్లౌజ్ లేదా డ్రెస్ స్టిచింగ్ స్టేటస్ తెలుసుకోవడానికి ఆర్డర్ ID లేదా ఫోన్ నంబర్ ఇవ్వండి.
+        </p>
+        <div class="form-group">
+          <label for="trackQuery" data-i18n="trackInputLabel">Order ID (ఉదా: EGS-101) లేదా మొబైల్ నంబర్</label>
+          <input type="text" id="trackQuery" placeholder="EGS-101 లేదా 9848012345" />
+        </div>
+        <button class="btn btn-gold" style="width:100%;" id="checkOrderBtn" type="button" data-i18n="trackBtn">
+          🔎 ఆర్డర్ స్టేటస్ చూడు
+        </button>
+        <div id="orderResults"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPIN & WIN -->
+    <section class="tab-section" id="tab-spin">
+      <div class="card">
+        <div class="section-title" data-i18n="spinTitle">🎡 స్పిన్ &amp; విన్ — రాయల్ ఆఫర్ గెలవండి!</div>
+        <p style="font-size:12.5px;color:#B6ACC7;margin-bottom:10px;" data-i18n="spinSub">
+          మీ పేరు &amp; ఫోన్ నంబర్ ఇచ్చి వీల్ తిప్పండి — ఖచ్చితమైన గిఫ్ట్ కూపన్ పొందండి!
+        </p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="spinName" data-i18n="nameLabel">మీ పేరు</label>
+            <input type="text" id="spinName" placeholder="ఉదా: లక్ష్మి" />
+          </div>
+          <div class="form-group">
+            <label for="spinPhone" data-i18n="phoneShort">ఫోన్ నంబర్</label>
+            <input type="tel" id="spinPhone" maxlength="10" placeholder="10 అంకెలు" />
+          </div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <canvas id="spinCanvas" width="276" height="276"></canvas>
+        </div>
+        <button class="btn btn-gold" style="width:100%;" id="spinBtn" type="button" data-i18n="spinNowBtn">
+          ✨ వీల్ తిప్పండి (SPIN NOW)
+        </button>
+        <div id="spinPrizeBox" class="prize-box hidden">
+          <div style="font-size:13px;color:#C5A3FF;font-weight:700;" data-i18n="congrats">🎉 అభినందనలు! మీరు గెలిచిన ఆఫర్:</div>
+          <div style="font-size:19px;font-weight:800;color:#FFF;margin-top:4px;" id="wonPrizeText"></div>
+          <div class="coupon-code" id="wonCouponCode">EGS-0000</div>
+          <div style="font-size:11.5px;color:#B6ACC7;margin-bottom:10px;" data-i18n="couponNote">ఈ కూపన్ కోడ్‌ను స్టూడియోలో చూపించి ఆఫర్ పొందండి.</div>
+          <a class="btn btn-whatsapp" id="claimWaBtn" href="#" target="_blank" rel="noopener" style="width:100%;">
+            💬 <span data-i18n="claimWa">WhatsApp లో కూపన్ సేవ్ చేయండి</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STAFF ADMIN + 1-TAP WHATSAPP READY ALERT -->
+    <section class="tab-section" id="tab-admin">
+      <div class="card" id="adminLoginCard">
+        <div class="section-title" data-i18n="adminLoginTitle">🔐 స్టాఫ్ అడ్మిన్ లాగిన్</div>
+        <p style="font-size:12.5px;color:#B6ACC7;margin-bottom:12px;" data-i18n="adminPinHint">
+          స్టాంప్స్, వాలెట్, టైలరింగ్ ఆర్డర్లు &amp; Google Sheets సింక్ కోసం PIN ఇవ్వండి (Default: 2026).
+        </p>
+        <div class="form-group">
+          <label for="adminPinInput">Admin PIN</label>
+          <input type="password" id="adminPinInput" maxlength="8" placeholder="••••" />
+        </div>
+        <button class="btn btn-gold" style="width:100%;" id="adminUnlockBtn" type="button" data-i18n="unlockBtn">
+          🔓 అన్‌లాక్ చేయండి
+        </button>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="card">
+          <div class="section-title">☁️ Google Sheets Live Sync</div>
+          <div class="form-group">
+            <label for="scriptUrlInput">Google Apps Script Web App URL (/exec)</label>
+            <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-gold" id="saveScriptUrlBtn" type="button">💾 Save &amp; Test Sync</button>
+            <button class="btn btn-outline" id="adminLockBtn" type="button">🔒 Lock</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">👑 Add Stamp / Update Wallet</div>
+          <div class="grid-2">
+            <div class="form-group"><label for="admPhone">Customer Phone</label><input type="tel" id="admPhone" maxlength="10" placeholder="10-digit" /></div>
+            <div class="form-group"><label for="admName">Customer Name</label><input type="text" id="admName" placeholder="Name" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="admWing">Wing</label>
+              <select id="admWing">
+                <option value="Parlour">Beauty Parlour</option>
+                <option value="Tailoring">Designer Boutique</option>
+                <option value="Jewellery">1-Gram Gold &amp; Fancy</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="admStampsDelta">Stamps</label>
+              <select id="admStampsDelta">
+                <option value="1">+1 Stamp</option>
+                <option value="2">+2 Stamps</option>
+                <option value="0">0 (Wallet Only)</option>
+                <option value="-5">-5 (Redeem Reward)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="admWalletDelta">Wallet ₹ (+ / -)</label><input type="number" id="admWalletDelta" value="0" /></div>
+            <div class="form-group"><label for="admNote">Note</label><input type="text" id="admNote" placeholder="Bridal facial" /></div>
+          </div>
+          <button class="btn btn-gold" style="width:100%;" id="admSaveLoyaltyBtn" type="button">✅ Sync Loyalty to Sheet</button>
+        </div>
+
+        <div class="card">
+          <div class="section-title">🧵 Create / Update Tailoring Order</div>
+          <div class="grid-2">
+            <div class="form-group"><label for="ordId">Order ID (blank=auto)</label><input type="text" id="ordId" placeholder="EGS-102" /></div>
+            <div class="form-group"><label for="ordPhone">Customer Phone</label><input type="tel" id="ordPhone" maxlength="10" placeholder="10-digit" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="ordName">Customer Name</label><input type="text" id="ordName" placeholder="Name" /></div>
+            <div class="form-group"><label for="ordGarment">Garment Type</label><input type="text" id="ordGarment" placeholder="Maggam Blouse" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="ordStatus">Order Status</label>
+              <select id="ordStatus">
+                <option value="Received">1. Received</option>
+                <option value="Cutting">2. Cutting</option>
+                <option value="Stitching">3. Stitching</option>
+                <option value="Finishing">4. Finishing</option>
+                <option value="Ready">5. Ready for Pickup</option>
+                <option value="Delivered">6. Delivered</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="ordDelivery">Delivery Date</label><input type="date" id="ordDelivery" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="ordTotal">Total (₹)</label><input type="number" id="ordTotal" value="0" /></div>
+            <div class="form-group"><label for="ordPaid">Paid (₹)</label><input type="number" id="ordPaid" value="0" /></div>
+          </div>
+          <div class="form-group"><label for="ordNotes">Measurement / Design Notes</label><input type="text" id="ordNotes" placeholder="Elbow sleeves, gold tassels" /></div>
+          <button class="btn btn-gold" style="width:100%;" id="admSaveOrderBtn" type="button">🧵 Save Order &amp; Sync Sheet</button>
+
+          <!-- 1-Tap Telugu WhatsApp Alert to Customer -->
+          <div id="orderWaAlertBox" class="hidden" style="margin-top:10px;">
+            <a class="btn btn-whatsapp" id="orderWaAlertBtn" href="#" target="_blank" rel="noopener" style="width:100%;">
+              💬 కస్టమర్‌కు WhatsApp స్టేటస్ అలర్ట్ పంపు
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="icon">🏠</span><span data-i18n="navHome">హోమ్</span></button>
+    <button class="nav-item" data-tab="loyalty" onclick="switchTab('loyalty')"><span class="icon">👑</span><span data-i18n="navLoyalty">లాయల్టీ</span></button>
+    <button class="nav-item" data-tab="track" onclick="switchTab('track')"><span class="icon">🧵</span><span data-i18n="navTrack">ట్రాకర్</span></button>
+    <button class="nav-item" data-tab="spin" onclick="switchTab('spin')"><span class="icon">🎡</span><span data-i18n="navSpin">స్పిన్</span></button>
+    <button class="nav-item" data-tab="admin" onclick="switchTab('admin')"><span class="icon">🔐</span><span data-i18n="navAdmin">స్టాఫ్</span></button>
+  </nav>
+
+  <script src="./config.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
