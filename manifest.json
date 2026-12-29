@@ -1,0 +1,25 @@
+{
+  "name": "Elite Glam Studio & Designer Boutique",
+  "short_name": "Elite Glam",
+  "description": "Royal 3-in-1 Loyalty Card, Prepaid Wallet, Bridal Package Calculator, Spin & Win Rewards & Live Tailoring Tracker — Guntur.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B090E",
+  "theme_color": "#0B090E",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
