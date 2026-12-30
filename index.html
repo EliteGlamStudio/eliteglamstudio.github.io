@@ -13,121 +13,107 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #FBF5EA; --surface: #FFFFFF; --surface-soft: #FDF6E7;
-      --plum: #4F1042; --plum-dark: #2B0724; --gold: #C8962E;
-      --gold-bright: #FFE082; --text: #1E1619; --muted: #63535A;
-      --border: #E5CFA7; --wa: #128C4A; --radius: 20px;
-      --shadow: 0 10px 26px rgba(43, 7, 36, 0.09);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15.5px; line-height: 1.55; padding-bottom: 92px; overflow-x: hidden; }
+    :root { --bg:#FBF5EA; --surface:#FFF; --surface-soft:#FDF6E7; --plum:#4F1042; --plum-dark:#2B0724; --gold:#C8962E; --gold-bright:#FFE082; --text:#1E1619; --muted:#63535A; --border:#E5CFA7; --wa:#128C4A; --radius:20px; --shadow:0 10px 26px rgba(43,7,36,0.09); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { font-family:'Noto Sans Telugu','Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text); font-size:15.5px; line-height:1.55; padding-bottom:92px; overflow-x:hidden; }
+    #installBanner { display:none; background:linear-gradient(135deg,#2B0724,#4F1042); color:#FFF8EC; padding:10px 14px; align-items:center; justify-content:space-between; gap:10px; font-size:13.5px; font-weight:700; border-bottom:1.5px solid var(--gold); }
+    #installBanner.show { display:flex; }
+    .install-btn { background:linear-gradient(135deg,#FFF0B8,#D9A13B); color:#1A0B12; border:none; border-radius:999px; padding:7px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap; font-family:inherit; }
+    .topbar { position:sticky; top:0; z-index:60; background:linear-gradient(135deg,#090807,#1C1510,#090807); border-bottom:2px solid #D4AF37; padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 4px 18px rgba(0,0,0,0.45); }
+    .brand-wrap { display:flex; align-items:center; gap:10px; min-width:0; }
+    .brand-logo { width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid #E6B84C; background:#000; flex-shrink:0; box-shadow:0 0 12px rgba(230,184,76,0.5); }
+    .brand-text { min-width:0; }
+    .brand-title { font-family:'Playfair Display',serif; font-size:15.5px; font-weight:800; line-height:1.2; letter-spacing:0.4px; text-transform:uppercase; background:linear-gradient(135deg,#FFF5C8 0%,#E7B94C 35%,#FFDF7D 65%,#B88122 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .brand-sub { font-size:12px; color:#F3D999; font-weight:600; display:flex; align-items:center; gap:5px; margin-top:2px; }
+    .dot-live { width:8px; height:8px; border-radius:50%; background:#22C55E; display:inline-block; box-shadow:0 0 6px #22C55E; }
+    .lang-btn { background:linear-gradient(135deg,#FCE39D,#C8962E); color:#120B07; border:none; border-radius:999px; padding:7px 14px; font-weight:800; font-size:13px; cursor:pointer; flex-shrink:0; font-family:inherit; }
 
-    #installBanner { display: none; background: linear-gradient(135deg, #2B0724, #4F1042); color: #FFF8EC; padding: 10px 14px; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 700; border-bottom: 1.5px solid var(--gold); }
-    #installBanner.show { display: flex; }
-    .install-btn { background: linear-gradient(135deg, #FFF0B8, #D9A13B); color: #1A0B12; border: none; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+    .grand-hero { position:relative; width:100%; max-width:720px; margin:0 auto; height:440px; background:#0D0A08; overflow:hidden; border-bottom:3px solid #D4AF37; box-shadow:0 12px 30px rgba(0,0,0,0.28); }
+    .hero-slide { position:absolute; inset:0; opacity:0; transition:opacity 0.3s ease; pointer-events:none; }
+    .hero-slide.active { opacity:1; pointer-events:auto; }
+    .hero-slide img { width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block; }
+    .hero-top-row { position:absolute; top:10px; left:12px; right:12px; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .grand-hero-pill { background:rgba(10,8,6,0.82); backdrop-filter:blur(6px); border:1px solid #E6B84C; color:#FCE39D; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800; }
+    .hero-dots { display:flex; gap:6px; background:rgba(10,8,6,0.72); padding:5px 9px; border-radius:999px; border:1px solid rgba(230,184,76,0.55); }
+    .h-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.45); cursor:pointer; transition:all 0.25s; }
+    .h-dot.active { width:20px; border-radius:999px; background:#FFD770; }
+    .grand-hero-overlay { position:absolute; left:0; right:0; bottom:0; z-index:5; padding:24px 14px 14px; background:linear-gradient(to top,rgba(9,7,6,0.95) 0%,rgba(9,7,6,0.7) 60%,rgba(9,7,6,0) 100%); text-align:center; }
+    .hero-slide-caption { font-family:'Playfair Display','Noto Sans Telugu',serif; font-size:18.5px; font-weight:800; color:#FFE394; margin-bottom:4px; text-shadow:0 2px 8px rgba(0,0,0,0.95); }
+    .hero-tagline { color:#F6ECE0; font-size:12.5px; font-weight:700; line-height:1.4; margin-bottom:10px; text-shadow:0 2px 6px rgba(0,0,0,0.9); }
 
-    .topbar { position: sticky; top: 0; z-index: 60; background: linear-gradient(135deg, #090807, #1C1510, #090807); border-bottom: 2px solid #D4AF37; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #E6B84C; background: #000; flex-shrink: 0; box-shadow: 0 0 12px rgba(230,184,76,0.5); }
-    .brand-text { min-width: 0; }
-    .brand-title { font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.4px; text-transform: uppercase; background: linear-gradient(135deg, #FFF5C8 0%, #E7B94C 35%, #FFDF7D 65%, #B88122 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .brand-sub { font-size: 12px; color: #F3D999; font-weight: 600; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; display: inline-block; box-shadow: 0 0 6px #22C55E; }
-    .lang-btn { background: linear-gradient(135deg, #FCE39D, #C8962E); color: #120B07; border: none; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 13px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+    .container { max-width:680px; margin:0 auto; padding:14px; }
+    .tab-panel { display:none; animation:fadeIn 0.25s ease; }
+    .tab-panel.active { display:block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+    .card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:18px; box-shadow:var(--shadow); }
+    .info-box { background:linear-gradient(135deg,#FFF,#FDF6E7); border:1.5px solid var(--border); border-radius:16px; padding:13px 14px; text-align:center; font-size:14px; color:var(--text); margin-bottom:18px; }
+    .info-box p { margin-bottom:5px; font-weight:700; }
+    .info-box a { color:var(--plum); font-weight:800; text-decoration:underline; }
 
-    /* GRAND 3-SLIDE HERO CAROUSEL */
-    .grand-hero { position: relative; width: 100%; max-width: 720px; margin: 0 auto; height: 425px; background: #0D0A08; overflow: hidden; border-bottom: 3px solid #D4AF37; box-shadow: 0 12px 30px rgba(0,0,0,0.28); }
-    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.85s ease-in-out; }
-    .hero-slide.active { opacity: 1; }
-    .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-    .hero-top-row { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .grand-hero-pill { background: rgba(10,8,6,0.82); backdrop-filter: blur(6px); border: 1px solid #E6B84C; color: #FCE39D; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .hero-dots { display: flex; gap: 6px; background: rgba(10,8,6,0.68); padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(230,184,76,0.5); }
-    .h-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.25s; }
-    .h-dot.active { width: 20px; border-radius: 999px; background: #FFD770; }
-    .grand-hero-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 54px 16px 16px; background: linear-gradient(to top, rgba(9,7,6,0.96) 0%, rgba(9,7,6,0.78) 58%, rgba(9,7,6,0) 100%); text-align: center; }
-    .hero-slide-caption { font-family: 'Playfair Display', 'Noto Sans Telugu', serif; font-size: 19.5px; font-weight: 800; color: #FFE394; margin-bottom: 5px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
-    .hero-tagline { color: #F6ECE0; font-size: 13.5px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; text-shadow: 0 2px 6px rgba(0,0,0,0.85); }
+    .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 14px; border-radius:14px; font-weight:800; font-size:14.5px; text-decoration:none; border:none; cursor:pointer; font-family:inherit; text-align:center; }
+    .btn-wa { background:var(--wa); color:#FFF; box-shadow:0 6px 14px rgba(18,140,74,0.35); }
+    .btn-gold { background:linear-gradient(135deg,#F6D57B,#C89226); color:#1A0E04; box-shadow:0 6px 14px rgba(200,150,46,0.35); }
+    .btn-plum { background:linear-gradient(135deg,#621653,#3B0B31); color:#FFF; }
+    .btn-outline { background:#FFF; color:var(--plum); border:1.5px solid var(--plum); }
+    .btn-full { width:100%; }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
-    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
-    .tab-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .sec-head { background:linear-gradient(135deg,#0E0B09,#241A12); border:1.5px solid #D4AF37; border-radius:16px; padding:14px 16px; margin-bottom:16px; text-align:center; }
+    .sec-head h2 { font-size:20px; font-weight:800; color:#FFE082; margin-bottom:3px; }
+    .sec-head p { font-size:13.5px; color:#F2E3C9; font-weight:600; }
 
-    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow); }
-    .info-box { background: linear-gradient(135deg, #FFFFFF, #FDF6E7); border: 1.5px solid var(--border); border-radius: 16px; padding: 13px 14px; text-align: center; font-size: 14px; color: var(--text); margin-bottom: 18px; }
-    .info-box p { margin-bottom: 5px; font-weight: 700; }
-    .info-box a { color: var(--plum); font-weight: 800; text-decoration: underline; }
+    .svc-card { padding:0; overflow:hidden; border:1.5px solid #DFC493; }
+    .svc-head-bar { background:linear-gradient(135deg,#2B0724,#4F1042); padding:12px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:2px solid #D4AF37; }
+    .svc-num { background:linear-gradient(135deg,#FFF0B8,#D4A034); color:#1A0B05; font-weight:800; font-size:12px; padding:3px 9px; border-radius:999px; flex-shrink:0; }
+    .svc-title { font-family:'Playfair Display','Noto Sans Telugu',serif; font-size:20px; color:#FFE394; font-weight:800; line-height:1.2; flex:1; }
+    .svc-tag { font-size:11px; color:#F8E8C8; background:rgba(255,224,130,0.16); border:1px solid rgba(255,224,130,0.4); padding:3px 8px; border-radius:999px; font-weight:700; white-space:nowrap; }
+    .svc-main-img { width:100%; height:225px; object-fit:cover; object-position:center 20%; display:block; background:#F4E6CE; }
+    .svc-content { padding:14px 14px 16px; background:#FFF; }
+    .svc-desc { font-size:14px; color:var(--muted); margin-bottom:12px; font-weight:600; padding-bottom:10px; border-bottom:1px dashed var(--border); }
+    .sub-section-label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:var(--gold); margin-bottom:8px; display:block; }
+    .sub-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+    .sub-tile { background:var(--surface-soft); border:1.5px solid var(--border); border-radius:13px; overflow:hidden; text-align:center; display:flex; flex-direction:column; }
+    .sub-tile img { width:100%; height:92px; object-fit:cover; object-position:center 20%; display:block; background:#F0DFC1; }
+    .sub-tile span { padding:7px 5px; font-size:12px; font-weight:800; color:var(--plum-dark); line-height:1.3; flex:1; display:flex; align-items:center; justify-content:center; }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 14px; font-weight: 800; font-size: 14.5px; text-decoration: none; border: none; cursor: pointer; font-family: inherit; text-align: center; }
-    .btn-wa { background: var(--wa); color: #FFF; box-shadow: 0 6px 14px rgba(18,140,74,0.35); }
-    .btn-gold { background: linear-gradient(135deg, #F6D57B, #C89226); color: #1A0E04; box-shadow: 0 6px 14px rgba(200,150,46,0.35); }
-    .btn-plum { background: linear-gradient(135deg, #621653, #3B0B31); color: #FFF; }
-    .btn-outline { background: #FFF; color: var(--plum); border: 1.5px solid var(--plum); }
-    .btn-full { width: 100%; }
+    .pkg-group { margin-top:16px; border-radius:15px; overflow:hidden; border:1.5px solid #DFC493; box-shadow:0 4px 12px rgba(43,7,36,0.06); }
+    .pkg-cat-head { display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,#2B0724,#4F1042); padding:10px 12px; border-bottom:2px solid #D4AF37; }
+    .pkg-cat-thumb { width:44px; height:44px; border-radius:10px; object-fit:cover; border:1.5px solid #FFE082; flex-shrink:0; }
+    .pkg-cat-meta { flex:1; min-width:0; }
+    .pkg-cat-kicker { font-size:10.5px; font-weight:800; letter-spacing:0.7px; text-transform:uppercase; color:#E6C26B; display:block; }
+    .pkg-cat-title { font-size:17px; font-weight:800; color:#FFF; line-height:1.25; }
+    .pkg-items-box { background:#FFF; padding:4px 10px; }
+    .pkg-item { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid #F2E7D3; cursor:pointer; }
+    .pkg-item:last-of-type { border-bottom:none; }
+    .pkg-item input[type="checkbox"] { width:20px; height:20px; accent-color:var(--plum); flex-shrink:0; }
+    .pkg-item-img { width:38px; height:38px; border-radius:9px; object-fit:cover; object-position:center 20%; border:1px solid var(--border); flex-shrink:0; background:#F4E6CE; }
+    .pkg-item-name { flex:1; font-size:14px; font-weight:600; color:#2E2428; line-height:1.3; }
+    .pkg-item-price { font-size:14.5px; font-weight:800; color:var(--plum); background:#FDF5E6; padding:3px 8px; border-radius:8px; border:1px solid #EAD8B8; white-space:nowrap; }
+    .pkg-summary { background:linear-gradient(135deg,#0E0B09,#2A190E); color:#FFF8EC; border-radius:16px; padding:15px; margin-top:16px; border:1.5px solid #D4AF37; }
+    .pkg-sum-row { display:flex; justify-content:space-between; font-size:14.5px; margin-bottom:6px; font-weight:600; }
+    .pkg-sum-total { display:flex; justify-content:space-between; font-size:20px; font-weight:800; color:var(--gold-bright); border-top:1px dashed rgba(255,224,130,0.45); padding-top:8px; margin-top:6px; }
 
-    .sec-head { background: linear-gradient(135deg, #0E0B09, #241A12); border: 1.5px solid #D4AF37; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
-    .sec-head h2 { font-size: 20px; font-weight: 800; color: #FFE082; margin-bottom: 3px; }
-    .sec-head p { font-size: 13.5px; color: #F2E3C9; font-weight: 600; }
-
-    /* 4 SERVICE CARDS: CLEAR MAIN HEADING vs SUB-HEADINGS */
-    .svc-card { padding: 0; overflow: hidden; border: 1.5px solid #DFC493; }
-    .svc-head-bar { background: linear-gradient(135deg, #2B0724, #4F1042); padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #D4AF37; }
-    .svc-num { background: linear-gradient(135deg, #FFF0B8, #D4A034); color: #1A0B05; font-weight: 800; font-size: 12px; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
-    .svc-title { font-family: 'Playfair Display', 'Noto Sans Telugu', serif; font-size: 20px; color: #FFE394; font-weight: 800; line-height: 1.2; flex: 1; }
-    .svc-tag { font-size: 11px; color: #F8E8C8; background: rgba(255,224,130,0.16); border: 1px solid rgba(255,224,130,0.4); padding: 3px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
-    .svc-main-img { width: 100%; height: 225px; object-fit: cover; object-position: center 20%; display: block; background: #F4E6CE; }
-    .svc-content { padding: 14px 14px 16px; background: #FFF; }
-    .svc-desc { font-size: 14px; color: var(--muted); margin-bottom: 12px; font-weight: 600; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
-    .sub-section-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); margin-bottom: 8px; display: block; }
-    .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .sub-tile { background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden; text-align: center; display: flex; flex-direction: column; }
-    .sub-tile img { width: 100%; height: 92px; object-fit: cover; object-position: center 20%; display: block; background: #F0DFC1; }
-    .sub-tile span { padding: 7px 5px; font-size: 12px; font-weight: 800; color: var(--plum-dark); line-height: 1.3; flex: 1; display: flex; align-items: center; justify-content: center; }
-
-    /* PACKAGE CALCULATOR: CLEAR CATEGORY HEADERS vs SUB-ITEMS */
-    .pkg-group { margin-top: 16px; border-radius: 15px; overflow: hidden; border: 1.5px solid #DFC493; box-shadow: 0 4px 12px rgba(43,7,36,0.06); }
-    .pkg-cat-head { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #2B0724, #4F1042); padding: 10px 12px; border-bottom: 2px solid #D4AF37; }
-    .pkg-cat-thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1.5px solid #FFE082; flex-shrink: 0; }
-    .pkg-cat-meta { flex: 1; min-width: 0; }
-    .pkg-cat-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: #E6C26B; display: block; }
-    .pkg-cat-title { font-size: 17px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
-    .pkg-items-box { background: #FFFFFF; padding: 4px 10px; }
-    .pkg-item { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid #F2E7D3; cursor: pointer; }
-    .pkg-item:last-of-type { border-bottom: none; }
-    .pkg-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--plum); flex-shrink: 0; cursor: pointer; }
-    .pkg-item-img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; object-position: center 20%; border: 1px solid var(--border); flex-shrink: 0; background: #F4E6CE; }
-    .pkg-item-name { flex: 1; font-size: 14px; font-weight: 600; color: #2E2428; line-height: 1.3; }
-    .pkg-item-price { font-size: 14.5px; font-weight: 800; color: var(--plum); background: #FDF5E6; padding: 3px 8px; border-radius: 8px; border: 1px solid #EAD8B8; white-space: nowrap; }
-    .pkg-summary { background: linear-gradient(135deg, #0E0B09, #2A190E); color: #FFF8EC; border-radius: 16px; padding: 15px; margin-top: 16px; border: 1.5px solid #D4AF37; }
-    .pkg-sum-row { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 6px; font-weight: 600; }
-    .pkg-sum-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; color: var(--gold-bright); border-top: 1px dashed rgba(255,224,130,0.45); padding-top: 8px; margin-top: 6px; }
-
-    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
-    .contact-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
-    .contact-num { font-size: 17px; color: var(--plum-dark); font-weight: 800; }
-    .call-chip { background: var(--plum); color: #FFF; text-decoration: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
-
-    .field { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 16px; font-family: inherit; background: #FFF; color: var(--text); margin-bottom: 10px; }
-    .field:focus { outline: none; border-color: var(--plum); }
-    .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
-    .stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--muted); background: var(--surface-soft); }
-    .stamp.filled { background: linear-gradient(135deg, #F5D06B, #C8962E); color: #221304; border-style: solid; }
-    .track-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0; text-align: center; }
-    .t-step { padding: 8px 4px; border-radius: 10px; background: #F5ECE0; font-size: 11.5px; font-weight: 800; color: var(--muted); border: 1px solid var(--border); }
-    .t-step.done { background: linear-gradient(135deg, #4F1042, #2B0724); color: #FCE39D; border-color: var(--gold); }
-    .wheel-wrap { position: relative; width: 280px; height: 280px; margin: 14px auto; }
-    .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid var(--plum); z-index: 5; }
-    #wheelCanvas { width: 280px; height: 280px; border-radius: 50%; border: 5px solid var(--gold); }
-
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 70; background: #FFFFFF; border-top: 1.5px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 8px; box-shadow: 0 -4px 16px rgba(0,0,0,0.07); }
-    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: inherit; font-size: 12px; font-weight: 800; color: var(--muted); padding: 6px 2px; border-radius: 12px; cursor: pointer; }
-    .nav-btn .ico { font-size: 20px; }
-    .nav-btn.active { background: var(--surface-soft); color: var(--plum); }
-    .badge-ok { display: inline-block; background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
-    .muted-note { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .contact-row { display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface-soft); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+    .contact-label { font-size:12.5px; color:var(--muted); font-weight:700; }
+    .contact-num { font-size:17px; color:var(--plum-dark); font-weight:800; }
+    .call-chip { background:var(--plum); color:#FFF; text-decoration:none; padding:8px 14px; border-radius:10px; font-weight:800; font-size:13.5px; white-space:nowrap; }
+    .field { width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--border); font-size:16px; font-family:inherit; background:#FFF; color:var(--text); margin-bottom:10px; }
+    .field:focus { outline:none; border-color:var(--plum); }
+    .stamps-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:14px 0; }
+    .stamp { aspect-ratio:1; border-radius:50%; border:2px dashed var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--muted); background:var(--surface-soft); }
+    .stamp.filled { background:linear-gradient(135deg,#F5D06B,#C8962E); color:#221304; border-style:solid; }
+    .track-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; text-align:center; }
+    .t-step { padding:8px 4px; border-radius:10px; background:#F5ECE0; font-size:11.5px; font-weight:800; color:var(--muted); border:1px solid var(--border); }
+    .t-step.done { background:linear-gradient(135deg,#4F1042,#2B0724); color:#FCE39D; border-color:var(--gold); }
+    .wheel-wrap { position:relative; width:280px; height:280px; margin:14px auto; }
+    .wheel-pointer { position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:24px solid var(--plum); z-index:5; }
+    #wheelCanvas { width:280px; height:280px; border-radius:50%; border:5px solid var(--gold); }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:70; background:#FFF; border-top:1.5px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 4px 8px; box-shadow:0 -4px 16px rgba(0,0,0,0.07); }
+    .nav-btn { background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; font-family:inherit; font-size:12px; font-weight:800; color:var(--muted); padding:6px 2px; border-radius:12px; cursor:pointer; }
+    .nav-btn .ico { font-size:20px; }
+    .nav-btn.active { background:var(--surface-soft); color:var(--plum); }
+    .badge-ok { display:inline-block; background:#DCFCE7; color:#166534; padding:4px 10px; border-radius:999px; font-size:12.5px; font-weight:800; }
+    .muted-note { font-size:13.5px; color:var(--muted); font-weight:600; }
   </style>
 </head>
 <body>
@@ -148,19 +134,17 @@
     <button class="lang-btn" id="langToggleBtn" onclick="toggleLang()">English</button>
   </header>
 
-  <!-- TAB 1: HOME -->
   <section id="tab-home" class="tab-panel active">
     <div class="grand-hero">
       <div class="hero-slide active">
-        <img src="https://images.pexels.com/photos/34025154/pexels-photo-34025154.jpeg?auto=compress&cs=tinysrgb&w=1400" onerror="this.src='https://images.pexels.com/photos/11951518/pexels-photo-11951518.jpeg?auto=compress&cs=tinysrgb&w=1400'" alt="Bridal Makeup Application" />
+        <img src="https://images.pexels.com/photos/11951518/pexels-photo-11951518.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Bridal Makeup Application" />
       </div>
       <div class="hero-slide">
-        <img src="https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=1400" onerror="this.src='https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=1400'" alt="Bridal Jewellery Set" />
+        <img src="https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Bridal Jewellery Set" />
       </div>
       <div class="hero-slide">
         <img src="https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Lady in Designer Dress" />
       </div>
-
       <div class="hero-top-row">
         <div class="grand-hero-pill">⭐ 5.0 Google Rating • 61 Reviews</div>
         <div class="hero-dots">
@@ -169,7 +153,6 @@
           <span class="h-dot" onclick="goSlide(2)"></span>
         </div>
       </div>
-
       <div class="grand-hero-overlay">
         <div class="hero-slide-caption" id="heroCaption">💄 రాయల్ బ్రైడల్ మేకప్ &amp; బ్యూటీ స్టూడియో</div>
         <div class="hero-tagline">Beauty &amp; Bridal Services • Jewellery • Sarees and Dresses • Designer Boutique</div>
@@ -192,51 +175,36 @@
         <p data-te="ఒకే చోట లగ్జరీ బ్రైడల్, జ్యువెలరీ, సారీస్ & డిజైనర్ బొటిక్" data-en="Luxury Bridal, Jewellery, Sarees & Designer Boutique under one roof">ఒకే చోట లగ్జరీ బ్రైడల్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్</p>
       </div>
 
-      <!-- 01. Beauty & Bridal Services -->
       <div class="card svc-card">
-        <div class="svc-head-bar">
-          <span class="svc-num">01</span>
-          <h3 class="svc-title">Beauty &amp; Bridal Services</h3>
-          <span class="svc-tag" data-te="మహిళలకు మాత్రమే" data-en="Ladies Only">మహిళలకు మాత్రమే</span>
-        </div>
+        <div class="svc-head-bar"><span class="svc-num">01</span><h3 class="svc-title">Beauty &amp; Bridal Services</h3><span class="svc-tag" data-te="మహిళలకు మాత్రమే" data-en="Ladies Only">మహిళలకు మాత్రమే</span></div>
         <img src="https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=1000" onerror="this.src='./1798587940306.png'" alt="Beauty & Bridal Services" class="svc-main-img" />
         <div class="svc-content">
           <p class="svc-desc" data-te="HD & ఎయిర్‌బ్రష్ బ్రైడల్ మేకప్, గోల్డ్/డైమండ్ ఫేషియల్స్, హెయిర్ స్పా & స్టైలింగ్, పెడిక్యూర్ & మానిక్యూర్, మెహందీ." data-en="HD & Airbrush Bridal Makeup, Gold/Diamond Facials, Hair Spa & Styling, Pedicure & Manicure, Mehndi.">HD &amp; ఎయిర్‌బ్రష్ బ్రైడల్ మేకప్, గోల్డ్/డైమండ్ ఫేషియల్స్, హెయిర్ స్పా &amp; స్టైలింగ్, పెడిక్యూర్ &amp; మానిక్యూర్, మెహందీ.</p>
           <span class="sub-section-label" data-te="✦ ప్రత్యేక సేవలు" data-en="✦ Highlights">✦ ప్రత్యేక సేవలు</span>
           <div class="sub-grid">
-            <div class="sub-tile"><img src="https://images.pexels.com/photos/34025154/pexels-photo-34025154.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="HD Bridal Makeup" /><span data-te="HD & బ్రైడల్ మేకప్" data-en="HD Bridal Makeup">HD &amp; బ్రైడల్ మేకప్</span></div>
+            <div class="sub-tile"><img src="https://images.pexels.com/photos/11951518/pexels-photo-11951518.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="HD Bridal Makeup" /><span data-te="HD & బ్రైడల్ మేకప్" data-en="HD Bridal Makeup">HD &amp; బ్రైడల్ మేకప్</span></div>
             <div class="sub-tile"><img src="https://images.pexels.com/photos/3762562/pexels-photo-3762562.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="Gold Facials" /><span data-te="గోల్డ్ ఫేషియల్స్" data-en="Gold Facials">గోల్డ్ ఫేషియల్స్</span></div>
             <div class="sub-tile"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" onerror="this.src='./1798587940306.png'" alt="Hair Spa" /><span data-te="హెయిర్ స్పా & స్టైలింగ్" data-en="Hair Spa & Styling">హెయిర్ స్పా &amp; స్టైలింగ్</span></div>
           </div>
         </div>
       </div>
 
-      <!-- 02. Jewellery -->
       <div class="card svc-card">
-        <div class="svc-head-bar">
-          <span class="svc-num">02</span>
-          <h3 class="svc-title">Jewellery</h3>
-          <span class="svc-tag" data-te="1-గ్రామ్ గోల్డ్" data-en="1-Gram Gold">1-గ్రామ్ గోల్డ్</span>
-        </div>
+        <div class="svc-head-bar"><span class="svc-num">02</span><h3 class="svc-title">Jewellery</h3><span class="svc-tag" data-te="1-గ్రామ్ గోల్డ్" data-en="1-Gram Gold">1-గ్రామ్ గోల్డ్</span></div>
         <img src="https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=1000" onerror="this.src='./1798587940306.png'" alt="Jewellery" class="svc-main-img" />
         <div class="svc-content">
           <p class="svc-desc" data-te="టెంపుల్, కుందన్ & 1-గ్రామ్ గోల్డ్ బ్రైడల్ హారాలు, చోకర్స్, జుంకాస్, మ్యాచింగ్ బ్యాంగిల్స్ & పెళ్లి సెట్స్." data-en="Temple, Kundan & 1-Gram Gold Bridal Harams, Chokers, Jhumkas, Matching Bangles & Wedding Sets.">టెంపుల్, కుందన్ &amp; 1-గ్రామ్ గోల్డ్ బ్రైడల్ హారాలు, చోకర్స్, జుంకాస్, మ్యాచింగ్ బ్యాంగిల్స్ &amp; పెళ్లి సెట్స్.</p>
           <span class="sub-section-label" data-te="✦ జ్యువెలరీ కలెక్షన్స్" data-en="✦ Jewellery Collections">✦ జ్యువెలరీ కలెక్షన్స్</span>
           <div class="sub-grid">
             <div class="sub-tile"><img src="https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="Bridal Harams" /><span data-te="బ్రైడల్ హారాలు & సెట్స్" data-en="Bridal Harams">బ్రైడల్ హారాలు &amp; సెట్స్</span></div>
-            <div class="sub-tile"><img src="https://images.pexels.com/photos/29415954/pexels-photo-29415954.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="Gold Jhumkas" /><span data-te="1-గ్రామ్ గోల్డ్ జుంకాస్" data-en="Gold Jhumkas">1-గ్రామ్ గోల్డ్ జుంకాస్</span></div>
-            <div class="sub-tile"><img src="https://images.pexels.com/photos/235731/pexels-photo-235731.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="Bangles & Rings" /><span data-te="బ్యాంగిల్స్ & రింగ్స్" data-en="Bangles & Rings">బ్యాంగిల్స్ &amp; రింగ్స్</span></div>
+            <div class="sub-tile"><img src="https://images.pexels.com/photos/28928621/pexels-photo-28928621.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="Gold Jhumkas" /><span data-te="1-గ్రామ్ గోల్డ్ జుంకాస్" data-en="Gold Jhumkas">1-గ్రామ్ గోల్డ్ జుంకాస్</span></div>
+            <div class="sub-tile"><img src="https://images.pexels.com/photos/31413237/pexels-photo-31413237.jpeg?auto=compress&cs=tinysrgb&w=600" onerror="this.src='./1798587940306.png'" alt="Bangles & Rings" /><span data-te="బ్యాంగిల్స్ & రింగ్స్" data-en="Bangles & Rings">బ్యాంగిల్స్ &amp; రింగ్స్</span></div>
           </div>
         </div>
       </div>
 
-      <!-- 03. Sarees and Dresses -->
       <div class="card svc-card">
-        <div class="svc-head-bar">
-          <span class="svc-num">03</span>
-          <h3 class="svc-title">Sarees and Dresses</h3>
-          <span class="svc-tag" data-te="పట్టు & ఫ్యాన్సీ" data-en="Silk & Fancy">పట్టు &amp; ఫ్యాన్సీ</span>
-        </div>
+        <div class="svc-head-bar"><span class="svc-num">03</span><h3 class="svc-title">Sarees and Dresses</h3><span class="svc-tag" data-te="పట్టు & ఫ్యాన్సీ" data-en="Silk & Fancy">పట్టు &amp; ఫ్యాన్సీ</span></div>
         <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80" onerror="this.src='./1798587940306.png'" alt="Sarees and Dresses" class="svc-main-img" />
         <div class="svc-content">
           <p class="svc-desc" data-te="పట్టు సారీస్, ట్రెండింగ్ ఫ్యాన్సీ & పార్టీవేర్ సారీస్, ఎత్నిక్ డ్రెస్సులు & కుర్తీ కలెక్షన్స్." data-en="Pattu Sarees, Trending Fancy & Partywear Sarees, Ethnic Dresses & Kurti Collections.">పట్టు సారీస్, ట్రెండింగ్ ఫ్యాన్సీ &amp; పార్టీవేర్ సారీస్, ఎత్నిక్ డ్రెస్సులు &amp; కుర్తీ కలెక్షన్స్.</p>
@@ -249,13 +217,8 @@
         </div>
       </div>
 
-      <!-- 04. Designer Boutique -->
       <div class="card svc-card">
-        <div class="svc-head-bar">
-          <span class="svc-num">04</span>
-          <h3 class="svc-title">Designer Boutique</h3>
-          <span class="svc-tag" data-te="కస్టమ్ స్టిచింగ్" data-en="Custom Tailoring">కస్టమ్ స్టిచింగ్</span>
-        </div>
+        <div class="svc-head-bar"><span class="svc-num">04</span><h3 class="svc-title">Designer Boutique</h3><span class="svc-tag" data-te="కస్టమ్ స్టిచింగ్" data-en="Custom Tailoring">కస్టమ్ స్టిచింగ్</span></div>
         <img src="https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=1000" onerror="this.src='./1798587940306.png'" alt="Designer Boutique" class="svc-main-img" />
         <div class="svc-content">
           <p class="svc-desc" data-te="మగ్గం వర్క్, డిజైనర్ బ్లౌజులు, లెహంగా, పార్టీ డ్రెస్సులు & ఫ్రాక్స్ — Stitching Your Style, Perfectly." data-en="Maggam Work, Designer Blouses, Lehenga, Party Dresses & Frocks — Stitching Your Style, Perfectly.">మగ్గం వర్క్, డిజైనర్ బ్లౌజులు, లెహంగా, పార్టీ డ్రెస్సులు &amp; ఫ్రాక్స్ — Stitching Your Style, Perfectly.</p>
@@ -268,39 +231,29 @@
         </div>
       </div>
 
-      <!-- Smart Package Calculator -->
       <div class="card">
         <h2 style="font-size:20px; color:var(--plum-dark); margin-bottom:4px;" data-te="💍 స్మార్ట్ బ్రైడల్ & ఫెస్టివల్ ప్యాకేజీ" data-en="💍 Smart Bridal & Festival Package">💍 స్మార్ట్ బ్రైడల్ &amp; ఫెస్టివల్ ప్యాకేజీ</h2>
         <p class="muted-note" data-te="3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!" data-en="Select 3 or more services to unlock an automatic 10% Combo Discount!">3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!</p>
 
         <div class="pkg-group">
-          <div class="pkg-cat-head">
-            <img class="pkg-cat-thumb" src="https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Beauty" />
-            <div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 01</span><div class="pkg-cat-title">Beauty &amp; Bridal Services</div></div>
-          </div>
+          <div class="pkg-cat-head"><img class="pkg-cat-thumb" src="https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Beauty" /><div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 01</span><div class="pkg-cat-title">Beauty &amp; Bridal Services</div></div></div>
           <div class="pkg-items-box">
-            <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="HD బ్రైడల్ మేకప్ & డ్రేపింగ్" data-price="8000" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/34025154/pexels-photo-34025154.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Makeup" /><span class="pkg-item-name" data-te="HD బ్రైడల్ మేకప్ & డ్రేపింగ్" data-en="HD Bridal Makeup & Draping">HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్</span><span class="pkg-item-price">₹8,000</span></label>
+            <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="HD బ్రైడల్ మేకప్ & డ్రేపింగ్" data-price="8000" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/11951518/pexels-photo-11951518.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Makeup" /><span class="pkg-item-name" data-te="HD బ్రైడల్ మేకప్ & డ్రేపింగ్" data-en="HD Bridal Makeup & Draping">HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్</span><span class="pkg-item-price">₹8,000</span></label>
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="గోల్డ్ ఫేషియల్ & గ్లో ప్యాక్" data-price="1500" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/3762562/pexels-photo-3762562.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Facial" /><span class="pkg-item-name" data-te="గోల్డ్ ఫేషియల్ & గ్లో ప్యాక్" data-en="Gold Facial & Glow Pack">గోల్డ్ ఫేషియల్ &amp; గ్లో ప్యాక్</span><span class="pkg-item-price">₹1,500</span></label>
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="హెయిర్ స్పా & స్టైలింగ్" data-price="1200" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=200&q=80" onerror="this.src='./1798587940306.png'" alt="Hair Spa" /><span class="pkg-item-name" data-te="హెయిర్ స్పా & స్టైలింగ్" data-en="Hair Spa & Styling">హెయిర్ స్పా &amp; స్టైలింగ్</span><span class="pkg-item-price">₹1,200</span></label>
           </div>
         </div>
 
         <div class="pkg-group">
-          <div class="pkg-cat-head">
-            <img class="pkg-cat-thumb" src="https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Jewellery" />
-            <div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 02</span><div class="pkg-cat-title">Jewellery</div></div>
-          </div>
+          <div class="pkg-cat-head"><img class="pkg-cat-thumb" src="https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Jewellery" /><div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 02</span><div class="pkg-cat-title">Jewellery</div></div></div>
           <div class="pkg-items-box">
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="బ్రైడల్ 1-గ్రామ్ గోల్డ్ హారం సెట్" data-price="2200" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Haram" /><span class="pkg-item-name" data-te="బ్రైడల్ 1-గ్రామ్ గోల్డ్ హారం సెట్" data-en="Bridal 1-Gram Gold Haram Set">బ్రైడల్ 1-గ్రామ్ గోల్డ్ హారం సెట్</span><span class="pkg-item-price">₹2,200</span></label>
-            <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="మ్యాచింగ్ బ్యాంగిల్స్ & జుంకాస్" data-price="750" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/29415954/pexels-photo-29415954.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Jhumkas" /><span class="pkg-item-name" data-te="మ్యాచింగ్ బ్యాంగిల్స్ & జుంకాస్" data-en="Matching Bangles & Jhumkas">మ్యాచింగ్ బ్యాంగిల్స్ &amp; జుంకాస్</span><span class="pkg-item-price">₹750</span></label>
+            <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="మ్యాచింగ్ బ్యాంగిల్స్ & జుంకాస్" data-price="750" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/28928621/pexels-photo-28928621.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Jhumkas" /><span class="pkg-item-name" data-te="మ్యాచింగ్ బ్యాంగిల్స్ & జుంకాస్" data-en="Matching Bangles & Jhumkas">మ్యాచింగ్ బ్యాంగిల్స్ &amp; జుంకాస్</span><span class="pkg-item-price">₹750</span></label>
           </div>
         </div>
 
         <div class="pkg-group">
-          <div class="pkg-cat-head">
-            <img class="pkg-cat-thumb" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80" onerror="this.src='./1798587940306.png'" alt="Sarees" />
-            <div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 03</span><div class="pkg-cat-title">Sarees and Dresses</div></div>
-          </div>
+          <div class="pkg-cat-head"><img class="pkg-cat-thumb" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80" onerror="this.src='./1798587940306.png'" alt="Sarees" /><div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 03</span><div class="pkg-cat-title">Sarees and Dresses</div></div></div>
           <div class="pkg-items-box">
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="పట్టు / ఫ్యాన్సీ సారీ కలెక్షన్" data-price="2500" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/29049358/pexels-photo-29049358.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Pattu Saree" /><span class="pkg-item-name" data-te="పట్టు / ఫ్యాన్సీ సారీ కలెక్షన్" data-en="Pattu / Fancy Saree Collection">పట్టు / ఫ్యాన్సీ సారీ కలెక్షన్</span><span class="pkg-item-price">₹2,500</span></label>
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="పార్టీవేర్ డ్రెస్ / కుర్తీ సెట్" data-price="1500" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=200&q=80" onerror="this.src='./1798587940306.png'" alt="Kurti" /><span class="pkg-item-name" data-te="పార్టీవేర్ డ్రెస్ / కుర్తీ సెట్" data-en="Partywear Dress / Kurti Set">పార్టీవేర్ డ్రెస్ / కుర్తీ సెట్</span><span class="pkg-item-price">₹1,500</span></label>
@@ -308,10 +261,7 @@
         </div>
 
         <div class="pkg-group">
-          <div class="pkg-cat-head">
-            <img class="pkg-cat-thumb" src="https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Boutique" />
-            <div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 04</span><div class="pkg-cat-title">Designer Boutique</div></div>
-          </div>
+          <div class="pkg-cat-head"><img class="pkg-cat-thumb" src="https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Boutique" /><div class="pkg-cat-meta"><span class="pkg-cat-kicker">CATEGORY 04</span><div class="pkg-cat-title">Designer Boutique</div></div></div>
           <div class="pkg-items-box">
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="మగ్గం వర్క్ & డిజైనర్ బ్లౌజ్" data-price="2500" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/12791960/pexels-photo-12791960.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Blouse" /><span class="pkg-item-name" data-te="మగ్గం వర్క్ & డిజైనర్ బ్లౌజ్" data-en="Maggam Work & Designer Blouse">మగ్గం వర్క్ &amp; డిజైనర్ బ్లౌజ్</span><span class="pkg-item-price">₹2,500</span></label>
             <label class="pkg-item"><input type="checkbox" class="pkg-chk" data-name="డిజైనర్ లెహంగా స్టిచింగ్" data-price="1800" onchange="calcPackage()" /><img class="pkg-item-img" src="https://images.pexels.com/photos/12411113/pexels-photo-12411113.jpeg?auto=compress&cs=tinysrgb&w=200" onerror="this.src='./1798587940306.png'" alt="Lehenga" /><span class="pkg-item-name" data-te="డిజైనర్ లెహంగా స్టిచింగ్" data-en="Designer Lehenga Stitching">డిజైనర్ లెహంగా స్టిచింగ్</span><span class="pkg-item-price">₹1,800</span></label>
@@ -327,119 +277,66 @@
         </div>
       </div>
 
-      <!-- Contact Card -->
       <div class="card">
         <h2 style="font-size:19px; color:var(--plum-dark); margin-bottom:10px;" data-te="📞 మమ్మల్ని సంప్రదించండి" data-en="📞 Contact Us">📞 మమ్మల్ని సంప్రదించండి</h2>
-        <div class="contact-row">
-          <div><div class="contact-label" data-te="బుకింగ్స్, WhatsApp & విచారణ (సంగీత)" data-en="Bookings, WhatsApp & Enquiries (Sangeetha)">బుకింగ్స్, WhatsApp &amp; విచారణ (సంగీత)</div><div class="contact-num">+91 70136 44335</div></div>
-          <a href="tel:+917013644335" class="call-chip" data-te="📞 కాల్" data-en="📞 Call">📞 కాల్</a>
-        </div>
-        <div class="contact-row">
-          <div><div class="contact-label">Support</div><div class="contact-num">+91 63026 82115</div></div>
-          <a href="tel:+916302682115" class="call-chip" data-te="📞 కాల్" data-en="📞 Call">📞 కాల్</a>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-outline" href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" rel="noopener">📍 Google Maps</a>
-          <a class="btn btn-plum" href="https://www.instagram.com/elite_glam_studio_?igsh=MXdkazB5YzQ0cXN0cg==" target="_blank" rel="noopener">📸 Instagram</a>
-        </div>
+        <div class="contact-row"><div><div class="contact-label" data-te="బుకింగ్స్, WhatsApp & విచారణ (సంగీత)" data-en="Bookings, WhatsApp & Enquiries (Sangeetha)">బుకింగ్స్, WhatsApp &amp; విచారణ (సంగీత)</div><div class="contact-num">+91 70136 44335</div></div><a href="tel:+917013644335" class="call-chip" data-te="📞 కాల్" data-en="📞 Call">📞 కాల్</a></div>
+        <div class="contact-row"><div><div class="contact-label">Support</div><div class="contact-num">+91 63026 82115</div></div><a href="tel:+916302682115" class="call-chip" data-te="📞 కాల్" data-en="📞 Call">📞 కాల్</a></div>
+        <div class="btn-row" style="margin-top:10px;"><a class="btn btn-outline" href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" rel="noopener">📍 Google Maps</a><a class="btn btn-plum" href="https://www.instagram.com/elite_glam_studio_?igsh=MXdkazB5YzQ0cXN0cg==" target="_blank" rel="noopener">📸 Instagram</a></div>
       </div>
     </main>
   </section>
 
-  <!-- TAB 2: VIP -->
-  <section id="tab-vip" class="tab-panel">
-    <main class="container">
-      <div class="card">
-        <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:6px;" data-te="👑 రాయల్ VIP లాయల్టీ కార్డ్" data-en="👑 Royal VIP Loyalty Card">👑 రాయల్ VIP లాయల్టీ కార్డ్</h2>
-        <p class="muted-note" style="margin-bottom:12px;" data-te="ప్రతి 5 విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ లేదా హెయిర్ స్పా!" data-en="Get a FREE Gold Facial or Hair Spa after every 5 visits!">ప్రతి 5 విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ లేదా హెయిర్ స్పా!</p>
-        <input type="tel" id="vipPhone" class="field" placeholder="మీ 10 అంకెల మొబైల్ నంబర్" maxlength="10" />
-        <button class="btn btn-plum btn-full" onclick="checkVIP()" data-te="🔍 నా VIP కార్డ్ చూడండి" data-en="🔍 Check My VIP Card">🔍 నా VIP కార్డ్ చూడండి</button>
-        <div id="vipResult" style="display:none; margin-top:16px; padding-top:14px; border-top:1.5px dashed var(--border);">
-          <div style="display:flex; justify-content:space-between; align-items:center;"><strong id="vipName" style="font-size:18px; color:var(--plum-dark);">VIP కస్టమర్</strong><span class="badge-ok" id="vipWallet">వాలెట్: ₹0</span></div>
-          <div class="stamps-grid" id="vipStamps"></div>
-          <p id="vipMsg" class="muted-note" style="text-align:center;"></p>
-        </div>
-      </div>
-    </main>
-  </section>
+  <section id="tab-vip" class="tab-panel"><main class="container"><div class="card">
+    <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:6px;" data-te="👑 రాయల్ VIP లాయల్టీ కార్డ్" data-en="👑 Royal VIP Loyalty Card">👑 రాయల్ VIP లాయల్టీ కార్డ్</h2>
+    <p class="muted-note" style="margin-bottom:12px;" data-te="ప్రతి 5 విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ లేదా హెయిర్ స్పా!" data-en="Get a FREE Gold Facial or Hair Spa after every 5 visits!">ప్రతి 5 విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ లేదా హెయిర్ స్పా!</p>
+    <input type="tel" id="vipPhone" class="field" placeholder="మీ 10 అంకెల మొబైల్ నంబర్" maxlength="10" />
+    <button class="btn btn-plum btn-full" onclick="checkVIP()" data-te="🔍 నా VIP కార్డ్ చూడండి" data-en="🔍 Check My VIP Card">🔍 నా VIP కార్డ్ చూడండి</button>
+    <div id="vipResult" style="display:none; margin-top:16px; padding-top:14px; border-top:1.5px dashed var(--border);">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><strong id="vipName" style="font-size:18px; color:var(--plum-dark);">VIP కస్టమర్</strong><span class="badge-ok" id="vipWallet">వాలెట్: ₹0</span></div>
+      <div class="stamps-grid" id="vipStamps"></div>
+      <p id="vipMsg" class="muted-note" style="text-align:center;"></p>
+    </div>
+  </div></main></section>
 
-  <!-- TAB 3: TRACK -->
-  <section id="tab-track" class="tab-panel">
-    <main class="container">
-      <div class="card">
-        <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:6px;" data-te="🧵 డిజైనర్ బొటిక్ ఆర్డర్ ట్రాకర్" data-en="🧵 Designer Boutique Order Tracker">🧵 డిజైనర్ బొటిక్ ఆర్డర్ ట్రాకర్</h2>
-        <p class="muted-note" style="margin-bottom:12px;" data-te="మీ బ్లౌజ్, లెహంగా లేదా ఫ్రాక్ స్టిచింగ్ స్టేటస్ లైవ్‌లో చూడండి." data-en="Track your Blouse, Lehenga or Frock stitching status live.">మీ బ్లౌజ్, లెహంగా లేదా ఫ్రాక్ స్టిచింగ్ స్టేటస్ లైవ్‌లో చూడండి.</p>
-        <input type="text" id="trackInput" class="field" placeholder="ఆర్డర్ ID (EGS-101) లేదా మొబైల్ నంబర్" />
-        <button class="btn btn-plum btn-full" onclick="trackOrder()" data-te="🔎 స్టేటస్ చూడండి" data-en="🔎 Track Order">🔎 స్టేటస్ చూడండి</button>
-        <div id="trackResult" style="display:none; margin-top:16px; padding-top:14px; border-top:1.5px dashed var(--border);">
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong id="trOrderId" style="color:var(--plum-dark);"></strong><span class="badge-ok" id="trStageBadge"></span></div>
-          <p id="trItem" style="font-weight:700; margin-bottom:4px;"></p>
-          <p id="trDate" class="muted-note"></p>
-          <div class="track-steps" id="trSteps"></div>
-          <a id="trWaLink" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-te="💬 బొటిక్ WhatsApp విచారణ" data-en="💬 Boutique WhatsApp Enquiry">💬 బొటిక్ WhatsApp విచారణ</a>
-        </div>
-      </div>
-    </main>
-  </section>
+  <section id="tab-track" class="tab-panel"><main class="container"><div class="card">
+    <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:6px;" data-te="🧵 డిజైనర్ బొటిక్ ఆర్డర్ ట్రాకర్" data-en="🧵 Designer Boutique Order Tracker">🧵 డిజైనర్ బొటిక్ ఆర్డర్ ట్రాకర్</h2>
+    <p class="muted-note" style="margin-bottom:12px;" data-te="మీ బ్లౌజ్, లెహంగా లేదా ఫ్రాక్ స్టిచింగ్ స్టేటస్ లైవ్‌లో చూడండి." data-en="Track your Blouse, Lehenga or Frock stitching status live.">మీ బ్లౌజ్, లెహంగా లేదా ఫ్రాక్ స్టిచింగ్ స్టేటస్ లైవ్‌లో చూడండి.</p>
+    <input type="text" id="trackInput" class="field" placeholder="ఆర్డర్ ID (EGS-101) లేదా మొబైల్ నంబర్" />
+    <button class="btn btn-plum btn-full" onclick="trackOrder()" data-te="🔎 స్టేటస్ చూడండి" data-en="🔎 Track Order">🔎 స్టేటస్ చూడండి</button>
+    <div id="trackResult" style="display:none; margin-top:16px; padding-top:14px; border-top:1.5px dashed var(--border);">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong id="trOrderId" style="color:var(--plum-dark);"></strong><span class="badge-ok" id="trStageBadge"></span></div>
+      <p id="trItem" style="font-weight:700; margin-bottom:4px;"></p>
+      <p id="trDate" class="muted-note"></p>
+      <div class="track-steps" id="trSteps"></div>
+      <a id="trWaLink" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-te="💬 బొటిక్ WhatsApp విచారణ" data-en="💬 Boutique WhatsApp Enquiry">💬 బొటిక్ WhatsApp విచారణ</a>
+    </div>
+  </div></main></section>
 
-  <!-- TAB 4: SPIN -->
-  <section id="tab-spin" class="tab-panel">
-    <main class="container">
-      <div class="card" style="text-align:center;">
-        <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:4px;" data-te="🎁 స్పిన్ & విన్ లక్కీ ఆఫర్" data-en="🎁 Spin & Win Lucky Offer">🎁 స్పిన్ &amp; విన్ లక్కీ ఆఫర్</h2>
-        <p class="muted-note" style="margin-bottom:12px;" data-te="ఒక మొబైల్ నంబర్‌కు ఒక స్పిన్ — తక్షణ కూపన్ గెలుచుకోండి!" data-en="One spin per phone number — win an instant coupon!">ఒక మొబైల్ నంబర్‌కు ఒక స్పిన్ — తక్షణ కూపన్ గెలుచుకోండి!</p>
-        <input type="tel" id="spinPhone" class="field" placeholder="మీ 10 అంకెల మొబైల్ నంబర్" maxlength="10" />
-        <div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheelCanvas" width="280" height="280"></canvas></div>
-        <button class="btn btn-gold btn-full" id="spinBtn" onclick="spinWheel()" data-te="🎡 ఇప్పుడే స్పిన్ చేయండి!" data-en="🎡 Spin Now!">🎡 ఇప్పుడే స్పిన్ చేయండి!</button>
-        <div id="spinResult" style="display:none; margin-top:14px; background:var(--surface-soft); border:1.5px solid var(--gold); border-radius:14px; padding:14px;">
-          <h3 id="spinPrizeText" style="color:var(--plum-dark); margin-bottom:6px;"></h3>
-          <p id="spinCouponCode" style="font-weight:800; font-size:18px; color:var(--gold); margin-bottom:10px;"></p>
-          <a id="spinWaBtn" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-te="💬 WhatsApp లో కూపన్ క్లెయిమ్ చేయండి" data-en="💬 Claim Coupon on WhatsApp">💬 WhatsApp లో కూపన్ క్లెయిమ్ చేయండి</a>
-        </div>
-      </div>
-    </main>
-  </section>
+  <section id="tab-spin" class="tab-panel"><main class="container"><div class="card" style="text-align:center;">
+    <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:4px;" data-te="🎁 స్పిన్ & విన్ లక్కీ ఆఫర్" data-en="🎁 Spin & Win Lucky Offer">🎁 స్పిన్ &amp; విన్ లక్కీ ఆఫర్</h2>
+    <p class="muted-note" style="margin-bottom:12px;" data-te="ఒక మొబైల్ నంబర్‌కు ఒక స్పిన్ — తక్షణ కూపన్ గెలుచుకోండి!" data-en="One spin per phone number — win an instant coupon!">ఒక మొబైల్ నంబర్‌కు ఒక స్పిన్ — తక్షణ కూపన్ గెలుచుకోండి!</p>
+    <input type="tel" id="spinPhone" class="field" placeholder="మీ 10 అంకెల మొబైల్ నంబర్" maxlength="10" />
+    <div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheelCanvas" width="280" height="280"></canvas></div>
+    <button class="btn btn-gold btn-full" id="spinBtn" onclick="spinWheel()" data-te="🎡 ఇప్పుడే స్పిన్ చేయండి!" data-en="🎡 Spin Now!">🎡 ఇప్పుడే స్పిన్ చేయండి!</button>
+    <div id="spinResult" style="display:none; margin-top:14px; background:var(--surface-soft); border:1.5px solid var(--gold); border-radius:14px; padding:14px;">
+      <h3 id="spinPrizeText" style="color:var(--plum-dark); margin-bottom:6px;"></h3>
+      <p id="spinCouponCode" style="font-weight:800; font-size:18px; color:var(--gold); margin-bottom:10px;"></p>
+      <a id="spinWaBtn" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-te="💬 WhatsApp లో కూపన్ క్లెయిమ్ చేయండి" data-en="💬 Claim Coupon on WhatsApp">💬 WhatsApp లో కూపన్ క్లెయిమ్ చేయండి</a>
+    </div>
+  </div></main></section>
 
-  <!-- TAB 5: ADMIN -->
-  <section id="tab-admin" class="tab-panel">
-    <main class="container">
-      <div class="card" id="adminLockBox">
-        <h2 style="font-size:20px; color:var(--plum-dark); margin-bottom:8px;" data-te="🔐 స్టాఫ్ అడ్మిన్ లాగిన్" data-en="🔐 Staff Admin Login">🔐 స్టాఫ్ అడ్మిన్ లాగిన్</h2>
-        <input type="password" id="adminPin" class="field" placeholder="PIN ఎంటర్ చేయండి" inputmode="numeric" />
-        <button class="btn btn-plum btn-full" onclick="unlockAdmin()" data-te="🔓 ఓపెన్ చేయండి" data-en="🔓 Unlock Admin">🔓 ఓపెన్ చేయండి</button>
-      </div>
-      <div id="adminPanel" style="display:none;">
-        <div class="card">
-          <h3 style="color:var(--plum-dark); margin-bottom:10px;">👑 VIP స్టాంప్ &amp; వాలెట్ అప్‌డేట్</h3>
-          <input type="tel" id="admVipPhone" class="field" placeholder="కస్టమర్ మొబైల్ (10 అంకెలు)" maxlength="10" />
-          <input type="text" id="admVipName" class="field" placeholder="కస్టమర్ పేరు" />
-          <div class="btn-row"><input type="number" id="admVipStamps" class="field" placeholder="స్టాంపులు (0-5)" min="0" max="5" /><input type="number" id="admVipWallet" class="field" placeholder="వాలెట్ ₹" min="0" /></div>
-          <button class="btn btn-gold btn-full" onclick="saveVipAdmin()">💾 VIP సేవ్ చేయండి</button>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--plum-dark); margin-bottom:10px;">🧵 బొటిక్ ఆర్డర్ అప్‌డేట్</h3>
-          <input type="text" id="admOrdId" class="field" placeholder="ఆర్డర్ ID (ఉదా: EGS-101)" />
-          <input type="tel" id="admOrdPhone" class="field" placeholder="కస్టమర్ మొబైల్ (10 అంకెలు)" maxlength="10" />
-          <input type="text" id="admOrdItem" class="field" placeholder="ఐటమ్ (ఉదా: మగ్గం వర్క్ బ్లౌజ్)" />
-          <input type="text" id="admOrdDate" class="field" placeholder="డెలివరీ తేదీ (ఉదా: 05 Jan)" />
-          <select id="admOrdStage" class="field">
-            <option value="0">1. Received (తీసుకున్నాం)</option>
-            <option value="1">2. Cutting (కటింగ్)</option>
-            <option value="2">3. Stitching (స్టిచింగ్)</option>
-            <option value="3">4. Finishing (ఫినిషింగ్)</option>
-            <option value="4">5. Ready (సిద్ధంగా ఉంది)</option>
-          </select>
-          <button class="btn btn-plum btn-full" onclick="saveOrderAdmin()">💾 ఆర్డర్ సేవ్ చేయండి</button>
-          <button class="btn btn-wa btn-full" style="margin-top:8px;" onclick="sendReadyAlert()">📲 "బ్లౌజ్ రెడీ" WhatsApp మెసేజ్</button>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--plum-dark); margin-bottom:8px;">☁️ Google Sheets Apps Script URL</h3>
-          <input type="url" id="sheetUrlInput" class="field" placeholder="https://script.google.com/macros/s/.../exec" />
-          <button class="btn btn-outline btn-full" onclick="saveSheetUrl()">🔗 లింక్ సేవ్ చేయండి</button>
-        </div>
-      </div>
-    </main>
-  </section>
+  <section id="tab-admin" class="tab-panel"><main class="container">
+    <div class="card" id="adminLockBox">
+      <h2 style="font-size:20px; color:var(--plum-dark); margin-bottom:8px;" data-te="🔐 స్టాఫ్ అడ్మిన్ లాగిన్" data-en="🔐 Staff Admin Login">🔐 స్టాఫ్ అడ్మిన్ లాగిన్</h2>
+      <input type="password" id="adminPin" class="field" placeholder="PIN ఎంటర్ చేయండి" inputmode="numeric" />
+      <button class="btn btn-plum btn-full" onclick="unlockAdmin()" data-te="🔓 ఓపెన్ చేయండి" data-en="🔓 Unlock Admin">🔓 ఓపెన్ చేయండి</button>
+    </div>
+    <div id="adminPanel" style="display:none;">
+      <div class="card"><h3 style="color:var(--plum-dark); margin-bottom:10px;">👑 VIP స్టాంప్ &amp; వాలెట్ అప్‌డేట్</h3><input type="tel" id="admVipPhone" class="field" placeholder="కస్టమర్ మొబైల్ (10 అంకెలు)" maxlength="10" /><input type="text" id="admVipName" class="field" placeholder="కస్టమర్ పేరు" /><div class="btn-row"><input type="number" id="admVipStamps" class="field" placeholder="స్టాంపులు (0-5)" min="0" max="5" /><input type="number" id="admVipWallet" class="field" placeholder="వాలెట్ ₹" min="0" /></div><button class="btn btn-gold btn-full" onclick="saveVipAdmin()">💾 VIP సేవ్ చేయండి</button></div>
+      <div class="card"><h3 style="color:var(--plum-dark); margin-bottom:10px;">🧵 బొటిక్ ఆర్డర్ అప్‌డేట్</h3><input type="text" id="admOrdId" class="field" placeholder="ఆర్డర్ ID (ఉదా: EGS-101)" /><input type="tel" id="admOrdPhone" class="field" placeholder="కస్టమర్ మొబైల్ (10 అంకెలు)" maxlength="10" /><input type="text" id="admOrdItem" class="field" placeholder="ఐటమ్ (ఉదా: మగ్గం వర్క్ బ్లౌజ్)" /><input type="text" id="admOrdDate" class="field" placeholder="డెలివరీ తేదీ (ఉదా: 05 Jan)" /><select id="admOrdStage" class="field"><option value="0">1. Received</option><option value="1">2. Cutting</option><option value="2">3. Stitching</option><option value="3">4. Finishing</option><option value="4">5. Ready</option></select><button class="btn btn-plum btn-full" onclick="saveOrderAdmin()">💾 ఆర్డర్ సేవ్ చేయండి</button><button class="btn btn-wa btn-full" style="margin-top:8px;" onclick="sendReadyAlert()">📲 "బ్లౌజ్ రెడీ" WhatsApp మెసేజ్</button></div>
+      <div class="card"><h3 style="color:var(--plum-dark); margin-bottom:8px;">☁️ Google Sheets Apps Script URL</h3><input type="url" id="sheetUrlInput" class="field" placeholder="https://script.google.com/macros/s/.../exec" /><button class="btn btn-outline btn-full" onclick="saveSheetUrl()">🔗 లింక్ సేవ్ చేయండి</button></div>
+    </div>
+  </main></section>
 
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="ico">🏠</span><span data-te="హోమ్" data-en="Home">హోమ్</span></button>
@@ -450,176 +347,141 @@
   </nav>
 
   <script>
-    const PRIMARY_WA = "917013644335", ADMIN_PIN = "2026";
-    let currentLang = "te", deferredPrompt = null, curSlide = 0;
-
-    const HERO_CAPTIONS = {
-      te: ["💄 రాయల్ బ్రైడల్ మేకప్ & బ్యూటీ స్టూడియో", "💎 1-గ్రామ్ గోల్డ్ & బ్రైడల్ జ్యువెలరీ", "👗 డిజైనర్ డ్రెస్సులు, సారీస్ & బొటిక్"],
-      en: ["💄 Royal Bridal Makeup & Beauty Studio", "💎 1-Gram Gold & Bridal Jewellery", "👗 Designer Dresses, Sarees & Boutique"]
+    const PRIMARY_WA="917013644335", ADMIN_PIN="2026";
+    let currentLang="te", deferredPrompt=null, curSlide=0;
+    const HERO_CAPTIONS={
+      te:["💄 రాయల్ బ్రైడల్ మేకప్ & బ్యూటీ స్టూడియో","💎 1-గ్రామ్ గోల్డ్ & బ్రైడల్ జ్యువెలరీ","👗 డిజైనర్ డ్రెస్సులు, సారీస్ & బొటిక్"],
+      en:["💄 Royal Bridal Makeup & Beauty Studio","💎 1-Gram Gold & Bridal Jewellery","👗 Designer Dresses, Sarees & Boutique"]
     };
-    function goSlide(n) {
-      const slides = document.querySelectorAll(".hero-slide"), dots = document.querySelectorAll(".h-dot");
-      curSlide = n % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("active", i === curSlide));
-      dots.forEach((d, i) => d.classList.toggle("active", i === curSlide));
-      document.getElementById("heroCaption").textContent = HERO_CAPTIONS[currentLang][curSlide];
+    function goSlide(n){
+      const slides=document.querySelectorAll(".hero-slide"), dots=document.querySelectorAll(".h-dot");
+      curSlide=n%slides.length;
+      slides.forEach((s,i)=>s.classList.toggle("active",i===curSlide));
+      dots.forEach((d,i)=>d.classList.toggle("active",i===curSlide));
+      document.getElementById("heroCaption").textContent=HERO_CAPTIONS[currentLang][curSlide];
     }
-    setInterval(() => goSlide(curSlide + 1), 3800);
-
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById("installBanner").classList.add("show"); });
-    async function triggerInstall() {
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById("installBanner").classList.remove("show"); }
+    setInterval(()=>goSlide(curSlide+1),4500);
+    if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+    window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBanner").classList.add("show");});
+    async function triggerInstall(){
+      if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBanner").classList.remove("show");}
       else alert("Chrome మెనూ (⋮) నొక్కి 'Add to Home screen' లేదా 'Install app' ఎంచుకోండి.");
     }
-
-    function toggleLang() {
-      currentLang = currentLang === "te" ? "en" : "te";
-      document.getElementById("langToggleBtn").textContent = currentLang === "te" ? "English" : "తెలుగు";
-      document.querySelectorAll("[data-te]").forEach(el => el.textContent = el.getAttribute("data-" + currentLang));
-      document.getElementById("heroCaption").textContent = HERO_CAPTIONS[currentLang][curSlide];
+    function toggleLang(){
+      currentLang=currentLang==="te"?"en":"te";
+      document.getElementById("langToggleBtn").textContent=currentLang==="te"?"English":"తెలుగు";
+      document.querySelectorAll("[data-te]").forEach(el=>el.textContent=el.getAttribute("data-"+currentLang));
+      document.getElementById("heroCaption").textContent=HERO_CAPTIONS[currentLang][curSlide];
     }
-
-    function switchTab(id) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + id).classList.add("active");
-      document.getElementById("nav-" + id).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (id === "spin") drawWheel();
+    function switchTab(id){
+      document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+      document.getElementById("tab-"+id).classList.add("active");
+      document.getElementById("nav-"+id).classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+      if(id==="spin") drawWheel();
     }
-
-    function calcPackage() {
-      const checks = Array.from(document.querySelectorAll(".pkg-chk:checked"));
-      let sum = 0; checks.forEach(c => sum += Number(c.dataset.price));
-      const disc = checks.length >= 3 ? Math.round(sum * 0.10) : 0;
-      document.getElementById("pkgCount").textContent = checks.length;
-      document.getElementById("pkgDisc").textContent = "₹" + disc.toLocaleString("en-IN");
-      document.getElementById("pkgTotal").textContent = "₹" + (sum - disc).toLocaleString("en-IN");
+    function calcPackage(){
+      const checks=Array.from(document.querySelectorAll(".pkg-chk:checked"));
+      let sum=0; checks.forEach(c=>sum+=Number(c.dataset.price));
+      const disc=checks.length>=3?Math.round(sum*0.10):0;
+      document.getElementById("pkgCount").textContent=checks.length;
+      document.getElementById("pkgDisc").textContent="₹"+disc.toLocaleString("en-IN");
+      document.getElementById("pkgTotal").textContent="₹"+(sum-disc).toLocaleString("en-IN");
     }
-
-    function sendPackageWA() {
-      const checks = Array.from(document.querySelectorAll(".pkg-chk:checked"));
-      if (!checks.length) { alert("దయచేసి కనీసం ఒక సేవను ఎంచుకోండి."); return; }
-      const list = checks.map(c => "• " + c.dataset.name + " (₹" + c.dataset.price + ")").join("\n");
-      const msg = `నమస్కారం Elite Glam Studio!\nనేను ఎంచుకున్న ప్యాకేజీ:\n${list}\nడిస్కౌంట్: ${document.getElementById("pkgDisc").textContent}\nఅంచనా మొత్తం: ${document.getElementById("pkgTotal").textContent}\nబుకింగ్ వివరాలు పంపగలరు.`;
-      window.open(`https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    function sendPackageWA(){
+      const checks=Array.from(document.querySelectorAll(".pkg-chk:checked"));
+      if(!checks.length){alert("దయచేసి కనీసం ఒక సేవను ఎంచుకోండి.");return;}
+      const list=checks.map(c=>"• "+c.dataset.name+" (₹"+c.dataset.price+")").join("\n");
+      const msg=`నమస్కారం Elite Glam Studio!\nనేను ఎంచుకున్న ప్యాకేజీ:\n${list}\nడిస్కౌంట్: ${document.getElementById("pkgDisc").textContent}\nఅంచనా మొత్తం: ${document.getElementById("pkgTotal").textContent}\nబుకింగ్ వివరాలు పంపగలరు.`;
+      window.open(`https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent(msg)}`,"_blank");
     }
-
-    const getDB = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
-    const setDB = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-    if (!localStorage.getItem("egs_orders")) setDB("egs_orders", { "EGS-101": { id: "EGS-101", phone: "7013644335", item: "మగ్గం వర్క్ బ్రైడల్ బ్లౌజ్", date: "05 Jan", stage: 3 } });
-
-    function checkVIP() {
-      const phone = document.getElementById("vipPhone").value.trim();
-      if (phone.length < 10) { alert("దయచేసి 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."); return; }
-      const rec = getDB("egs_vips", {})[phone] || { name: "VIP కస్టమర్ (" + phone + ")", stamps: 1, wallet: 0 };
-      document.getElementById("vipName").textContent = rec.name;
-      document.getElementById("vipWallet").textContent = "వాలెట్: ₹" + rec.wallet;
-      const box = document.getElementById("vipStamps"); box.innerHTML = "";
-      for (let i = 1; i <= 5; i++) {
-        const div = document.createElement("div");
-        div.className = "stamp" + (i <= rec.stamps ? " filled" : "");
-        div.innerHTML = i <= rec.stamps ? "👑<br>" + i : i;
-        box.appendChild(div);
-      }
-      document.getElementById("vipMsg").textContent = rec.stamps >= 5 ? "🎉 అభినందనలు! మీ ఉచిత గోల్డ్ ఫేషియల్ / హెయిర్ స్పా సిద్ధంగా ఉంది!" : `మరో ${5 - rec.stamps} విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ / హెయిర్ స్పా!`;
-      document.getElementById("vipResult").style.display = "block";
+    const getDB=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch{return d;}};
+    const setDB=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+    if(!localStorage.getItem("egs_orders")) setDB("egs_orders",{"EGS-101":{id:"EGS-101",phone:"7013644335",item:"మగ్గం వర్క్ బ్రైడల్ బ్లౌజ్",date:"05 Jan",stage:3}});
+    function checkVIP(){
+      const phone=document.getElementById("vipPhone").value.trim();
+      if(phone.length<10){alert("దయచేసి 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.");return;}
+      const rec=getDB("egs_vips",{})[phone]||{name:"VIP కస్టమర్ ("+phone+")",stamps:1,wallet:0};
+      document.getElementById("vipName").textContent=rec.name;
+      document.getElementById("vipWallet").textContent="వాలెట్: ₹"+rec.wallet;
+      const box=document.getElementById("vipStamps"); box.innerHTML="";
+      for(let i=1;i<=5;i++){const div=document.createElement("div");div.className="stamp"+(i<=rec.stamps?" filled":"");div.innerHTML=i<=rec.stamps?"👑<br>"+i:i;box.appendChild(div);}
+      document.getElementById("vipMsg").textContent=rec.stamps>=5?"🎉 అభినందనలు! మీ ఉచిత గోల్డ్ ఫేషియల్ / హెయిర్ స్పా సిద్ధంగా ఉంది!":`మరో ${5-rec.stamps} విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ / హెయిర్ స్పా!`;
+      document.getElementById("vipResult").style.display="block";
     }
-
-    const STAGES = ["Received", "Cutting", "Stitching", "Finishing", "Ready"];
-    function trackOrder() {
-      const q = document.getElementById("trackInput").value.trim().toUpperCase();
-      if (!q) { alert("ఆర్డర్ ID లేదా మొబైల్ నంబర్ నమోదు చేయండి."); return; }
-      const orders = getDB("egs_orders", {});
-      const found = orders[q] || Object.values(orders).find(o => o.phone === q);
-      if (!found) { alert("ఈ వివరాలు కనబడలేదు. సరైన ఆర్డర్ ID (ఉదా: EGS-101) ఇవ్వండి."); return; }
-      document.getElementById("trOrderId").textContent = "ఆర్డర్: " + found.id;
-      document.getElementById("trStageBadge").textContent = STAGES[found.stage];
-      document.getElementById("trItem").textContent = "🧵 " + found.item;
-      document.getElementById("trDate").textContent = "📅 డెలివరీ తేదీ: " + found.date;
-      document.getElementById("trSteps").innerHTML = STAGES.map((s, idx) => `<div class="t-step ${idx <= found.stage ? 'done' : ''}">${s}</div>`).join("");
-      document.getElementById("trWaLink").href = `https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent("నమస్కారం! నా బొటిక్ ఆర్డర్ " + found.id + " స్టేటస్ తెలుసుకోవాలి.")}`;
-      document.getElementById("trackResult").style.display = "block";
+    const STAGES=["Received","Cutting","Stitching","Finishing","Ready"];
+    function trackOrder(){
+      const q=document.getElementById("trackInput").value.trim().toUpperCase();
+      if(!q){alert("ఆర్డర్ ID లేదా మొబైల్ నంబర్ నమోదు చేయండి.");return;}
+      const orders=getDB("egs_orders",{}), found=orders[q]||Object.values(orders).find(o=>o.phone===q);
+      if(!found){alert("ఈ వివరాలు కనబడలేదు. సరైన ఆర్డర్ ID (ఉదా: EGS-101) ఇవ్వండి.");return;}
+      document.getElementById("trOrderId").textContent="ఆర్డర్: "+found.id;
+      document.getElementById("trStageBadge").textContent=STAGES[found.stage];
+      document.getElementById("trItem").textContent="🧵 "+found.item;
+      document.getElementById("trDate").textContent="📅 డెలివరీ తేదీ: "+found.date;
+      document.getElementById("trSteps").innerHTML=STAGES.map((s,idx)=>`<div class="t-step ${idx<=found.stage?'done':''}">${s}</div>`).join("");
+      document.getElementById("trWaLink").href=`https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent("నమస్కారం! నా బొటిక్ ఆర్డర్ "+found.id+" స్టేటస్ తెలుసుకోవాలి.")}`;
+      document.getElementById("trackResult").style.display="block";
     }
-
-    const PRIZES = ["10% OFF Bridal", "₹150 OFF Facial", "Free Eyebrows", "₹200 OFF Maggam", "Free Nail Art", "15% OFF Jewellery"];
-    const COLORS = ["#4F1042", "#D4AF37", "#6B1A5A", "#E6B84C", "#2B0724", "#C28A22"];
-    let wheelAngle = 0, spinning = false;
-    function drawWheel() {
-      const canvas = document.getElementById("wheelCanvas"); if (!canvas) return;
-      const ctx = canvas.getContext("2d"), arc = (2 * Math.PI) / PRIZES.length;
-      ctx.clearRect(0, 0, 280, 280);
-      PRIZES.forEach((label, i) => {
-        const start = wheelAngle + i * arc;
-        ctx.beginPath(); ctx.moveTo(140, 140); ctx.arc(140, 140, 136, start, start + arc);
-        ctx.fillStyle = COLORS[i % COLORS.length]; ctx.fill();
-        ctx.save(); ctx.translate(140, 140); ctx.rotate(start + arc / 2);
-        ctx.fillStyle = i % 2 === 0 ? "#FFF8EC" : "#1C1208"; ctx.font = "bold 12px sans-serif";
-        ctx.textAlign = "right"; ctx.fillText(label, 124, 4); ctx.restore();
+    const PRIZES=["10% OFF Bridal","₹150 OFF Facial","Free Eyebrows","₹200 OFF Maggam","Free Nail Art","15% OFF Jewellery"];
+    const COLORS=["#4F1042","#D4AF37","#6B1A5A","#E6B84C","#2B0724","#C28A22"];
+    let wheelAngle=0, spinning=false;
+    function drawWheel(){
+      const canvas=document.getElementById("wheelCanvas"); if(!canvas)return;
+      const ctx=canvas.getContext("2d"), arc=(2*Math.PI)/PRIZES.length;
+      ctx.clearRect(0,0,280,280);
+      PRIZES.forEach((label,i)=>{
+        const start=wheelAngle+i*arc; ctx.beginPath(); ctx.moveTo(140,140); ctx.arc(140,140,136,start,start+arc);
+        ctx.fillStyle=COLORS[i%COLORS.length]; ctx.fill(); ctx.save(); ctx.translate(140,140); ctx.rotate(start+arc/2);
+        ctx.fillStyle=i%2===0?"#FFF8EC":"#1C1208"; ctx.font="bold 12px sans-serif"; ctx.textAlign="right"; ctx.fillText(label,124,4); ctx.restore();
       });
     }
-    function spinWheel() {
-      if (spinning) return;
-      const phone = document.getElementById("spinPhone").value.trim();
-      if (phone.length < 10) { alert("స్పిన్ చేయడానికి 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."); return; }
-      const spins = getDB("egs_spins", {});
-      if (spins[phone]) { showSpinWin(spins[phone].prize, spins[phone].code); return; }
-      spinning = true;
-      const extra = (5 + Math.random() * 4) * 2 * Math.PI, startAngle = wheelAngle, startTime = performance.now();
-      function animate(now) {
-        const t = Math.min((now - startTime) / 3200, 1);
-        wheelAngle = startAngle + extra * (1 - Math.pow(1 - t, 3));
-        drawWheel();
-        if (t < 1) requestAnimationFrame(animate);
-        else {
-          spinning = false;
-          const norm = (2 * Math.PI - ((wheelAngle + Math.PI / 2) % (2 * Math.PI))) % (2 * Math.PI);
-          const prize = PRIZES[Math.floor(norm / ((2 * Math.PI) / PRIZES.length)) % PRIZES.length];
-          const code = "EGS-" + Math.floor(1000 + Math.random() * 9000);
-          spins[phone] = { prize, code }; setDB("egs_spins", spins);
-          syncSheet({ type: "spin", phone, prize, code }); showSpinWin(prize, code);
+    function spinWheel(){
+      if(spinning)return;
+      const phone=document.getElementById("spinPhone").value.trim();
+      if(phone.length<10){alert("స్పిన్ చేయడానికి 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.");return;}
+      const spins=getDB("egs_spins",{}); if(spins[phone]){showSpinWin(spins[phone].prize,spins[phone].code);return;}
+      spinning=true; const extra=(5+Math.random()*4)*2*Math.PI, startAngle=wheelAngle, startTime=performance.now();
+      function animate(now){
+        const t=Math.min((now-startTime)/3200,1); wheelAngle=startAngle+extra*(1-Math.pow(1-t,3)); drawWheel();
+        if(t<1) requestAnimationFrame(animate);
+        else{
+          spinning=false; const norm=(2*Math.PI-((wheelAngle+Math.PI/2)%(2*Math.PI)))%(2*Math.PI);
+          const prize=PRIZES[Math.floor(norm/((2*Math.PI)/PRIZES.length))%PRIZES.length], code="EGS-"+Math.floor(1000+Math.random()*9000);
+          spins[phone]={prize,code}; setDB("egs_spins",spins); syncSheet({type:"spin",phone,prize,code}); showSpinWin(prize,code);
         }
       }
       requestAnimationFrame(animate);
     }
-    function showSpinWin(prize, code) {
-      document.getElementById("spinPrizeText").textContent = "🎉 అభినందనలు! మీ ఆఫర్: " + prize;
-      document.getElementById("spinCouponCode").textContent = "కూపన్ కోడ్: " + code;
-      document.getElementById("spinWaBtn").href = `https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent("నమస్కారం! Elite Glam స్పిన్ & విన్ లో నాకు " + prize + " వచ్చింది. కూపన్ కోడ్: " + code)}`;
-      document.getElementById("spinResult").style.display = "block";
+    function showSpinWin(prize,code){
+      document.getElementById("spinPrizeText").textContent="🎉 అభినందనలు! మీ ఆఫర్: "+prize;
+      document.getElementById("spinCouponCode").textContent="కూపన్ కోడ్: "+code;
+      document.getElementById("spinWaBtn").href=`https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent("నమస్కారం! Elite Glam స్పిన్ & విన్ లో నాకు "+prize+" వచ్చింది. కూపన్ కోడ్: "+code)}`;
+      document.getElementById("spinResult").style.display="block";
     }
-
-    function unlockAdmin() {
-      if (document.getElementById("adminPin").value.trim() === ADMIN_PIN) {
-        document.getElementById("adminLockBox").style.display = "none";
-        document.getElementById("adminPanel").style.display = "block";
-        document.getElementById("sheetUrlInput").value = localStorage.getItem("egs_sheet_url") || "";
-      } else alert("తప్పు PIN!");
+    function unlockAdmin(){
+      if(document.getElementById("adminPin").value.trim()===ADMIN_PIN){document.getElementById("adminLockBox").style.display="none";document.getElementById("adminPanel").style.display="block";document.getElementById("sheetUrlInput").value=localStorage.getItem("egs_sheet_url")||"";}
+      else alert("తప్పు PIN!");
     }
-    function saveVipAdmin() {
-      const phone = document.getElementById("admVipPhone").value.trim();
-      if (phone.length < 10) { alert("సరైన మొబైల్ నంబర్ ఇవ్వండి."); return; }
-      const vips = getDB("egs_vips", {});
-      vips[phone] = { name: document.getElementById("admVipName").value.trim() || "VIP కస్టమర్", stamps: Number(document.getElementById("admVipStamps").value || 0), wallet: Number(document.getElementById("admVipWallet").value || 0) };
-      setDB("egs_vips", vips); syncSheet({ type: "vip", phone, ...vips[phone] }); alert("✅ VIP వివరాలు సేవ్ అయ్యాయి!");
+    function saveVipAdmin(){
+      const phone=document.getElementById("admVipPhone").value.trim(); if(phone.length<10){alert("సరైన మొబైల్ నంబర్ ఇవ్వండి.");return;}
+      const vips=getDB("egs_vips",{}); vips[phone]={name:document.getElementById("admVipName").value.trim()||"VIP కస్టమర్",stamps:Number(document.getElementById("admVipStamps").value||0),wallet:Number(document.getElementById("admVipWallet").value||0)};
+      setDB("egs_vips",vips); syncSheet({type:"vip",phone,...vips[phone]}); alert("✅ VIP వివరాలు సేవ్ అయ్యాయి!");
     }
-    function saveOrderAdmin() {
-      const id = document.getElementById("admOrdId").value.trim().toUpperCase();
-      if (!id) { alert("ఆర్డర్ ID ఇవ్వండి."); return; }
-      const orders = getDB("egs_orders", {});
-      orders[id] = { id, phone: document.getElementById("admOrdPhone").value.trim(), item: document.getElementById("admOrdItem").value.trim() || "డిజైనర్ బ్లౌజ్", date: document.getElementById("admOrdDate").value.trim() || "త్వరలో", stage: Number(document.getElementById("admOrdStage").value) };
-      setDB("egs_orders", orders); syncSheet({ type: "order", ...orders[id] }); alert("✅ ఆర్డర్ సేవ్ అయింది!");
+    function saveOrderAdmin(){
+      const id=document.getElementById("admOrdId").value.trim().toUpperCase(); if(!id){alert("ఆర్డర్ ID ఇవ్వండి.");return;}
+      const orders=getDB("egs_orders",{}); orders[id]={id,phone:document.getElementById("admOrdPhone").value.trim(),item:document.getElementById("admOrdItem").value.trim()||"డిజైనర్ బ్లౌజ్",date:document.getElementById("admOrdDate").value.trim()||"త్వరలో",stage:Number(document.getElementById("admOrdStage").value)};
+      setDB("egs_orders",orders); syncSheet({type:"order",...orders[id]}); alert("✅ ఆర్డర్ సేవ్ అయింది!");
     }
-    function sendReadyAlert() {
-      const phone = document.getElementById("admOrdPhone").value.trim();
-      if (phone.length < 10) { alert("కస్టమర్ మొబైల్ నంబర్ ఇవ్వండి."); return; }
-      const id = document.getElementById("admOrdId").value.trim().toUpperCase() || "మీ ఆర్డర్", item = document.getElementById("admOrdItem").value.trim() || "డిజైనర్ బ్లౌజ్";
-      const msg = `నమస్కారం! Elite Glam Studio & Designer Boutique నుండి శుభవార్త ✨\nమీ ${item} (${id}) స్టిచింగ్ పూర్తయి సిద్ధంగా ఉంది.\nదయచేసి స్టూడియోకు వచ్చి తీసుకోగలరు.\n📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్, గుంటూరు.`;
-      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    function sendReadyAlert(){
+      const phone=document.getElementById("admOrdPhone").value.trim(); if(phone.length<10){alert("కస్టమర్ మొబైల్ నంబర్ ఇవ్వండి.");return;}
+      const id=document.getElementById("admOrdId").value.trim().toUpperCase()||"మీ ఆర్డర్", item=document.getElementById("admOrdItem").value.trim()||"డిజైనర్ బ్లౌజ్";
+      const msg=`నమస్కారం! Elite Glam Studio & Designer Boutique నుండి శుభవార్త ✨\nమీ ${item} (${id}) స్టిచింగ్ పూర్తయి సిద్ధంగా ఉంది.\nదయచేసి స్టూడియోకు వచ్చి తీసుకోగలరు.\n📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్, గుంటూరు.`;
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`,"_blank");
     }
-    function saveSheetUrl() { localStorage.setItem("egs_sheet_url", document.getElementById("sheetUrlInput").value.trim()); alert("✅ Google Sheets లింక్ సేవ్ అయింది!"); }
-    function syncSheet(payload) { const url = localStorage.getItem("egs_sheet_url"); if (url) fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) }).catch(() => {}); }
+    function saveSheetUrl(){localStorage.setItem("egs_sheet_url",document.getElementById("sheetUrlInput").value.trim());alert("✅ Google Sheets లింక్ సేవ్ అయింది!");}
+    function syncSheet(payload){const url=localStorage.getItem("egs_sheet_url"); if(url) fetch(url,{method:"POST",mode:"no-cors",body:JSON.stringify(payload)}).catch(()=>{});}
     drawWheel();
   </script>
 </body>
