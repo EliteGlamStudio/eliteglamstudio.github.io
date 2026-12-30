@@ -1,1 +1,728 @@
 
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.pexels.com https://images.unsplash.com https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com;" />
+  <meta name="theme-color" content="#0A0809" />
+  <title>Owner Admin — Elite Glam Studio</title>
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0809;
+      --card: #161214;
+      --input: #0F0C0E;
+      --gold: #D4AF37;
+      --gold-light: #F6E27A;
+      --gold-grad: linear-gradient(135deg, #D4AF37 0%, #F6E27A 50%, #B8860B 100%);
+      --text: #F8F3E8;
+      --muted: #BFB5A6;
+      --danger: #DC2626;
+      --success: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Telugu', 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* PIN Lock Screen */
+    .pin-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .pin-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+
+    .pin-title {
+      color: var(--gold-light);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .pin-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px;
+      font-size: 24px;
+      letter-spacing: 10px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background: var(--input);
+      color: var(--gold-light);
+      font-weight: 800;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      background: var(--gold-grad);
+      color: #0A0809;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      width: 100%;
+      margin-top: 12px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pin-err {
+      color: #FCA5A5;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* Admin Dashboard */
+    .admin-app {
+      display: none;
+      padding-bottom: 40px;
+    }
+
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0A0809;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-header h1 {
+      font-size: 16px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 14px 4px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-grad);
+      color: #0A0809;
+      border-color: var(--gold-light);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      color: var(--gold-light);
+      font-size: 16.5px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: var(--input);
+      color: #FFF;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .stock-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #100D0F;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stock-row img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .stock-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stock-row-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .stock-row-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .row-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-edit {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: rgba(220, 38, 38, 0.2);
+      color: #FCA5A5;
+      border: 1px solid #DC2626;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1C171A;
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOCK SCREEN -->
+  <section id="pinScreen" class="pin-screen">
+    <div class="pin-card">
+      <img class="pin-logo" src="./1798587940306.png" alt="Elite Glam Studio" onerror="this.src='./icon-192.png'" />
+      <h1 class="pin-title">🔐 ఓనర్ అడ్మిన్ లాగిన్</h1>
+      <p class="pin-sub">Elite Glam Studio &amp; Fancy Collections<br/>మీ 6 అంకెల అడ్మిన్ PIN ఎంటర్ చేయండి</p>
+      <input type="password" id="pinInput" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
+      <button class="btn-gold" onclick="unlockAdmin()">🔓 అన్‌లాక్ చేయండి</button>
+      <a class="btn-outline" href="./index.html">← కస్టమర్ యాప్‌కు తిరిగి వెళ్ళండి</a>
+      <div id="pinErr" class="pin-err"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <main id="adminApp" class="admin-app">
+    <header class="admin-header">
+      <h1>👑 Elite Glam అడ్మిన్</h1>
+      <div class="header-actions">
+        <a class="mini-btn" href="./index.html">🏠 యాప్</a>
+        <button class="mini-btn" onclick="lockAdmin()">🔒 లాక్</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showPanel('stock', this)">📦 స్టాక్</button>
+      <button class="tab-btn" onclick="showPanel('vip', this)">👑 VIP</button>
+      <button class="tab-btn" onclick="showPanel('orders', this)">🧵 ఆర్డర్లు</button>
+    </div>
+
+    <div class="container">
+      <!-- PANEL 1: STOCK MANAGER -->
+      <section id="panel-stock" class="panel active">
+        <div class="card">
+          <h2 id="stockFormTitle">➕ కొత్త ఐటమ్ యాడ్ / ఎడిట్ చేయండి</h2>
+          <input type="hidden" id="stId" />
+          <div class="field">
+            <label>విభాగం (Category)</label>
+            <select id="stCat">
+              <option value="bridal">1. Beauty Parlour &amp; Bridal Services</option>
+              <option value="jewellery">2. Jewellery</option>
+              <option value="sarees">3. Sarees and Dresses</option>
+              <option value="boutique">4. Designer Boutique</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ఐటమ్ పేరు (Item Name)</label>
+            <input type="text" id="stName" placeholder="ఉదా: Temple Lakshmi Haram" />
+          </div>
+          <div class="field">
+            <label>ధర (Price)</label>
+            <input type="text" id="stPrice" placeholder="ఉదా: ₹2,450" />
+          </div>
+          <div class="field">
+            <label>వివరాలు (Description)</label>
+            <textarea id="stDesc" rows="2" placeholder="చిన్న వివరణ రాయండి"></textarea>
+          </div>
+          <div class="field">
+            <label>ఫోటో అప్‌లోడ్ (Phone Gallery)</label>
+            <input type="file" id="stPhotoFile" accept="image/*" onchange="compressGalleryImage(event)" />
+            <img id="stPreview" class="preview-img" alt="Preview" />
+          </div>
+          <div class="field">
+            <label>లేదా ఇమేజ్ లింక్ (Image URL)</label>
+            <input type="text" id="stImgUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>స్టాక్ ఉందా? (In Stock)</label>
+            <select id="stInStock">
+              <option value="Yes">Yes (కస్టమర్‌కు కనిపిస్తుంది)</option>
+              <option value="No">No (స్టాక్ అయిపోయింది)</option>
+            </select>
+          </div>
+          <button class="btn-gold" id="saveStockBtn" onclick="saveStockItem()">💾 Google Sheet లో సేవ్ చేయండి</button>
+          <button class="btn-outline" onclick="resetStockForm()">↺ ఫామ్ క్లియర్ చేయండి</button>
+        </div>
+
+        <div class="card">
+          <h2>📋 లైవ్ స్టోర్ స్టాక్ లిస్ట్</h2>
+          <div id="stockListBox" style="font-size:13px;color:#BFB5A6;">లోడ్ అవుతోంది...</div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: VIP POINTS -->
+      <section id="panel-vip" class="panel">
+        <div class="card">
+          <h2>👑 VIP కస్టమర్ పాయింట్స్ అప్‌డేట్</h2>
+          <div class="field">
+            <label>కస్టమర్ ఫోన్ నంబర్ (10 అంకెలు)</label>
+            <input type="tel" id="vipPhone" maxlength="10" placeholder="9876543210" />
+          </div>
+          <div class="field">
+            <label>కస్టమర్ పేరు</label>
+            <input type="text" id="vipName" placeholder="కస్టమర్ పేరు" />
+          </div>
+          <div class="field">
+            <label>మొత్తం పాయింట్స్ (Total Points)</label>
+            <input type="number" id="vipPoints" placeholder="ఉదా: 250" />
+          </div>
+          <div class="field">
+            <label>VIP టైర్ (Tier)</label>
+            <select id="vipTier">
+              <option value="Silver VIP">Silver VIP</option>
+              <option value="Gold VIP">Gold VIP</option>
+              <option value="Platinum VIP">Platinum VIP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>విజిట్స్ సంఖ్య (Visits)</label>
+            <input type="number" id="vipVisits" value="1" />
+          </div>
+          <button class="btn-gold" onclick="saveVipCustomer()">💾 VIP వివరాలు సేవ్ చేయండి</button>
+        </div>
+      </section>
+
+      <!-- PANEL 3: BOUTIQUE ORDERS -->
+      <section id="panel-orders" class="panel">
+        <div class="card">
+          <h2>🧵 బోటిక్ ఆర్డర్ అప్‌డేట్</h2>
+          <div class="field">
+            <label>ఆర్డర్ ID</label>
+            <input type="text" id="ordId" placeholder="ఉదా: EGS-101" />
+          </div>
+          <div class="field">
+            <label>కస్టమర్ పేరు</label>
+            <input type="text" id="ordName" placeholder="కస్టమర్ పేరు" />
+          </div>
+          <div class="field">
+            <label>ఫోన్ నంబర్</label>
+            <input type="tel" id="ordPhone" maxlength="10" placeholder="9876543210" />
+          </div>
+          <div class="field">
+            <label>ఐటమ్ వివరాలు</label>
+            <input type="text" id="ordItem" placeholder="ఉదా: Bridal Maggam Blouse" />
+          </div>
+          <div class="field">
+            <label>ప్రస్తుత స్టేటస్ (Status)</label>
+            <select id="ordStatus">
+              <option value="Received">1. Received</option>
+              <option value="Cutting">2. Cutting</option>
+              <option value="Maggam / Stitching">3. Maggam / Stitching</option>
+              <option value="Ready for Trial">4. Ready for Trial</option>
+              <option value="Delivered">5. Delivered</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>డెలివరీ తేదీ (Delivery Date)</label>
+            <input type="date" id="ordDate" />
+          </div>
+          <button class="btn-gold" onclick="saveBoutiqueOrder()">💾 ఆర్డర్ స్టేటస్ సేవ్ చేయండి</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxdZO-X1vT9GOGAqfDvys_1wPAuQh7YLSkTvB4fkPng2h0L8B53kJijcwkro7FKQb42/exec';
+    const FALLBACK_IMG = 'https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=900';
+
+    let activePin = '';
+    let liveItems = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    /* Enter key submits PIN */
+    document.getElementById('pinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockAdmin();
+    });
+
+    function unlockAdmin() {
+      const entered = document.getElementById('pinInput').value.trim();
+      const err = document.getElementById('pinErr');
+      if (entered === '180320') {
+        activePin = entered;
+        err.textContent = '';
+        document.getElementById('pinScreen').style.display = 'none';
+        document.getElementById('adminApp').style.display = 'block';
+        loadAdminStock();
+      } else {
+        err.textContent = '❌ తప్పు PIN! దయచేసి సరైన 6 అంకెల PIN ఎంటర్ చేయండి.';
+      }
+    }
+
+    function lockAdmin() {
+      activePin = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('adminApp').style.display = 'none';
+      document.getElementById('pinScreen').style.display = 'flex';
+    }
+
+    function showPanel(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* Compress Phone Gallery Photo to 360px JPEG for Google Sheets */
+    function compressGalleryImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          document.getElementById('stImgUrl').value = dataUrl;
+          const prev = document.getElementById('stPreview');
+          prev.src = dataUrl;
+          prev.style.display = 'block';
+          showToast('✅ ఫోటో కంప్రెస్ అయ్యింది!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function loadAdminStock() {
+      const box = document.getElementById('stockListBox');
+      box.innerHTML = '⏳ Google Sheet నుండి స్టాక్ లోడ్ అవుతోంది...';
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getStock&t=${Date.now()}`);
+        const data = await res.json();
+        const raw = Array.isArray(data) ? data : (data.items || data.stock || []);
+        liveItems = raw.map(r => ({
+          id: r.Item_ID || r.id || '',
+          category: String(r.Category || r.category || '').toLowerCase(),
+          name: r.Item_Name || r.name || '',
+          price: r.Price || r.price || '',
+          desc: r.Description || r.desc || '',
+          img: r.Image_URL || r.img || FALLBACK_IMG,
+          inStock: String(r.In_Stock ?? r.inStock ?? 'Yes')
+        }));
+
+        if (!liveItems.length) {
+          box.innerHTML = 'ఇంకా స్టాక్ ఐటమ్స్ లేవు. పైన కొత్త ఐటమ్ యాడ్ చేయండి.';
+          return;
+        }
+
+        box.innerHTML = liveItems.map((it, idx) => `
+          <div class="stock-row">
+            <img src="${it.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" />
+            <div class="stock-row-info">
+              <div class="stock-row-title">${escapeHtml(it.name)}</div>
+              <div class="stock-row-sub">${escapeHtml(it.category.toUpperCase())} • ${escapeHtml(it.price)} • Stock: ${escapeHtml(it.inStock)}</div>
+            </div>
+            <div class="row-btns">
+              <button class="btn-edit" onclick="editStock(${idx})">ఎడిట్</button>
+              <button class="btn-del" onclick="deleteStock('${escapeHtml(it.id)}')">డిలీట్</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        box.innerHTML = '⚠️ స్టాక్ లోడ్ చేయడంలో సమస్య వచ్చింది. మళ్ళీ ప్రయత్నించండి.';
+      }
+    }
+
+    function editStock(idx) {
+      const it = liveItems[idx];
+      if (!it) return;
+      document.getElementById('stId').value = it.id;
+      document.getElementById('stCat').value = it.category || 'bridal';
+      document.getElementById('stName').value = it.name;
+      document.getElementById('stPrice').value = it.price;
+      document.getElementById('stDesc').value = it.desc;
+      document.getElementById('stImgUrl').value = it.img;
+      document.getElementById('stInStock').value = it.inStock.toLowerCase() === 'no' ? 'No' : 'Yes';
+      const prev = document.getElementById('stPreview');
+      prev.src = it.img || FALLBACK_IMG;
+      prev.style.display = 'block';
+      document.getElementById('stockFormTitle').textContent = '✏️ ఐటమ్ ఎడిట్ చేయండి: ' + it.name;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetStockForm() {
+      document.getElementById('stId').value = '';
+      document.getElementById('stName').value = '';
+      document.getElementById('stPrice').value = '';
+      document.getElementById('stDesc').value = '';
+      document.getElementById('stImgUrl').value = '';
+      document.getElementById('stPhotoFile').value = '';
+      document.getElementById('stPreview').style.display = 'none';
+      document.getElementById('stockFormTitle').textContent = '➕ కొత్త ఐటమ్ యాడ్ / ఎడిట్ చేయండి';
+    }
+
+    async function postAdmin(payload) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, pin: activePin })
+      });
+      return res.json();
+    }
+
+    async function saveStockItem() {
+      const name = document.getElementById('stName').value.trim();
+      const price = document.getElementById('stPrice').value.trim();
+      if (!name) { showToast('ఐటమ్ పేరు రాయండి'); return; }
+      const btn = document.getElementById('saveStockBtn');
+      btn.textContent = '⏳ సేవ్ అవుతోంది...';
+      btn.disabled = true;
+      try {
+        const id = document.getElementById('stId').value || ('EGS-' + Date.now().toString().slice(-5));
+        const res = await postAdmin({
+          action: 'saveStock',
+          id,
+          category: document.getElementById('stCat').value,
+          name,
+          price,
+          desc: document.getElementById('stDesc').value.trim(),
+          img: document.getElementById('stImgUrl').value.trim() || FALLBACK_IMG,
+          inStock: document.getElementById('stInStock').value
+        });
+        if (res && res.error) {
+          showToast('❌ ' + res.error);
+        } else {
+          showToast('✅ Google Sheet లో సేవ్ అయ్యింది!');
+          resetStockForm();
+          loadAdminStock();
+        }
+      } catch (e) {
+        showToast('⚠️ సేవ్ అవ్వలేదు, నెట్ చెక్ చేయండి');
+      }
+      btn.textContent = '💾 Google Sheet లో సేవ్ చేయండి';
+      btn.disabled = false;
+    }
+
+    async function deleteStock(id) {
+      if (!confirm('ఈ ఐటమ్‌ను డిలీట్ చేయాలా?')) return;
+      try {
+        await postAdmin({ action: 'deleteStock', id });
+        showToast('🗑️ ఐటమ్ డిలీట్ అయ్యింది!');
+        loadAdminStock();
+      } catch (e) {
+        showToast('⚠️ డిలీట్ అవ్వలేదు');
+      }
+    }
+
+    async function saveVipCustomer() {
+      const phone = document.getElementById('vipPhone').value.replace(/\D/g, '');
+      const name = document.getElementById('vipName').value.trim();
+      const points = Number(document.getElementById('vipPoints').value || 0);
+      const tier = document.getElementById('vipTier').value;
+      const visits = Number(document.getElementById('vipVisits').value || 1);
+      if (phone.length < 10) { showToast('10 అంకెల ఫోన్ నంబర్ ఇవ్వండి'); return; }
+      try {
+        const res = await postAdmin({ action: 'saveVip', phone, name, points, tier, visits });
+        showToast(res && res.error ? ('❌ ' + res.error) : '✅ VIP వివరాలు అప్‌డేట్ అయ్యాయి!');
+      } catch (e) {
+        showToast('⚠️ సేవ్ అవ్వలేదు');
+      }
+    }
+
+    async function saveBoutiqueOrder() {
+      const orderId = document.getElementById('ordId').value.trim();
+      const name = document.getElementById('ordName').value.trim();
+      const phone = document.getElementById('ordPhone').value.replace(/\D/g, '');
+      const item = document.getElementById('ordItem').value.trim();
+      const status = document.getElementById('ordStatus').value;
+      const deliveryDate = document.getElementById('ordDate').value;
+      if (!orderId) { showToast('ఆర్డర్ ID రాయండి'); return; }
+      try {
+        const res = await postAdmin({ action: 'saveOrder', orderId, name, phone, item, status, deliveryDate });
+        showToast(res && res.error ? ('❌ ' + res.error) : '✅ ఆర్డర్ స్టేటస్ అప్‌డేట్ అయ్యింది!');
+      } catch (e) {
+        showToast('⚠️ సేవ్ అవ్వలేదు');
+      }
+    }
+  </script>
+</body>
+</html>
