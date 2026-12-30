@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#0D0B0A" />
+  <meta name="theme-color" content="#090807" />
   <meta name="description" content="Elite Glam Studio & Fancy Collections – Beauty & Bridal Services, Jewellery, Sarees and Dresses, Designer Boutique in Syamala Nagar, Guntur." />
   <title>Elite Glam Studio & Fancy Collections | Guntur</title>
   <link rel="manifest" href="./manifest.json" />
@@ -69,31 +69,23 @@
       font-family: inherit;
     }
 
-    /* Top Black & Gold Header matching Logo */
+    /* Top Black & Gold Header (ONLY Brand Heading) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
       background: linear-gradient(135deg, #090807 0%, #1C1510 50%, #090807 100%);
       border-bottom: 2px solid #D4AF37;
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 48px;
-      height: 48px;
+      width: 46px; height: 46px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #E6B84C;
@@ -101,9 +93,7 @@
       flex-shrink: 0;
       box-shadow: 0 0 12px rgba(230, 184, 76, 0.45);
     }
-
     .brand-text { min-width: 0; }
-
     .brand-title {
       font-family: 'Playfair Display', serif;
       font-size: 15.5px;
@@ -116,7 +106,6 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-
     .brand-sub {
       font-size: 12px;
       color: #F3D999;
@@ -126,27 +115,83 @@
       gap: 5px;
       margin-top: 2px;
     }
-
     .dot-live {
-      width: 8px;
-      height: 8px;
+      width: 8px; height: 8px;
       border-radius: 50%;
       background: #22C55E;
       display: inline-block;
       box-shadow: 0 0 6px #22C55E;
     }
-
     .lang-btn {
       background: linear-gradient(135deg, #FCE39D, #C8962E);
       color: #120B07;
       border: none;
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
       flex-shrink: 0;
       font-family: inherit;
+    }
+
+    /* FULL-BLEED GRAND HERO SECTION */
+    .grand-hero {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      height: 410px;
+      background: #140E0A;
+      overflow: hidden;
+      border-bottom: 3px solid #D4AF37;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .grand-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .grand-hero-top-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(12, 9, 7, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid #E6B84C;
+      color: #FCE39D;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .grand-hero-overlay {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 46px 16px 16px;
+      background: linear-gradient(to top, rgba(9, 7, 6, 0.94) 0%, rgba(9, 7, 6, 0.72) 55%, rgba(9, 7, 6, 0) 100%);
+      text-align: center;
+    }
+    .hero-rating-chip {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.22);
+      border: 1px solid #FFD770;
+      color: #FFF3C4;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-tagline {
+      color: #FFF8EC;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     /* Main Container */
@@ -170,109 +215,27 @@
       box-shadow: var(--shadow);
     }
 
-    /* Hero Card */
-    .hero-card { padding: 0; overflow: hidden; }
-    .hero-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 230px;
-      background: #1C1510;
-      overflow: hidden;
-    }
-    .hero-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-badge {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      text-align: center;
-      background: rgba(255, 251, 244, 0.95);
-      border: 1.5px solid var(--gold);
-      color: var(--plum-dark);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Black & Gold Brand Name Plate inside Hero */
-    .hero-brand-plate {
-      background: linear-gradient(135deg, #090807 0%, #1F1812 50%, #090807 100%);
-      padding: 18px 16px;
-      text-align: center;
-      border-top: 2px solid #D4AF37;
-      border-bottom: 2px solid #D4AF37;
-    }
-
-    .hero-rating-pill {
-      display: inline-block;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid #E6B84C;
-      color: #FCE39D;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero-title-gold {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.22;
-      background: linear-gradient(135deg, #FFF5C8 0%, #E7B94C 35%, #FFDF7D 65%, #B88122 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 8px;
-    }
-
-    .hero-services-line {
-      color: #F5E6C4;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.5;
-    }
-
-    .hero-body { padding: 16px; }
-
     .info-box {
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
       text-align: center;
       font-size: 14.5px;
       color: var(--text);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .info-box p { margin-bottom: 6px; font-weight: 600; }
-    .info-box a {
-      color: var(--plum);
-      font-weight: 800;
-      text-decoration: underline;
-    }
+    .info-box p { margin-bottom: 5px; font-weight: 700; }
+    .info-box a { color: var(--plum); font-weight: 800; text-decoration: underline; }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       font-weight: 800;
       font-size: 15px;
@@ -284,8 +247,8 @@
       transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-wa { background: var(--wa); color: #FFF; box-shadow: 0 6px 14px rgba(18, 140, 74, 0.25); }
-    .btn-gold { background: linear-gradient(135deg, #E8B84B, #C28A22); color: #1E1207; box-shadow: 0 6px 14px rgba(200, 150, 46, 0.28); }
+    .btn-wa { background: var(--wa); color: #FFF; box-shadow: 0 6px 14px rgba(18, 140, 74, 0.35); }
+    .btn-gold { background: linear-gradient(135deg, #F5D276, #C89226); color: #1A0E04; box-shadow: 0 6px 14px rgba(200, 150, 46, 0.35); }
     .btn-plum { background: linear-gradient(135deg, #6B1A5A, #470E3C); color: #FFF; }
     .btn-outline { background: #FFF; color: var(--plum); border: 1.5px solid var(--plum); }
     .btn-full { width: 100%; }
@@ -298,19 +261,14 @@
       padding: 14px 16px;
       margin-bottom: 14px;
     }
-    .sec-head h2 {
-      font-size: 20px;
-      color: var(--plum-dark);
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
+    .sec-head h2 { font-size: 20px; color: var(--plum-dark); font-weight: 800; margin-bottom: 3px; }
     .sec-head p { font-size: 14.5px; color: var(--muted); font-weight: 600; }
 
     /* 4 Service Cards */
     .svc-card { padding: 0; overflow: hidden; }
     .svc-main-img {
       width: 100%;
-      height: 215px;
+      height: 220px;
       object-fit: cover;
       object-position: center 20%;
       display: block;
@@ -335,19 +293,9 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
-    .svc-desc {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
+    .svc-desc { font-size: 14.5px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
 
-    /* 3-Column Sub-Heading Photo Grid */
-    .sub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-    }
+    .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .sub-tile {
       background: var(--surface-soft);
       border: 1.5px solid var(--border);
@@ -358,8 +306,7 @@
       flex-direction: column;
     }
     .sub-tile img {
-      width: 100%;
-      height: 92px;
+      width: 100%; height: 92px;
       object-fit: cover;
       object-position: center 20%;
       display: block;
@@ -389,18 +336,13 @@
       margin: 14px 0 8px;
     }
     .pkg-cat-thumb {
-      width: 44px;
-      height: 44px;
+      width: 44px; height: 44px;
       border-radius: 10px;
       object-fit: cover;
       border: 1.5px solid var(--gold);
       flex-shrink: 0;
     }
-    .pkg-cat-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--plum-dark);
-    }
+    .pkg-cat-title { font-size: 16.5px; font-weight: 800; color: var(--plum-dark); }
 
     .pkg-item {
       display: flex;
@@ -412,15 +354,13 @@
     }
     .pkg-item:last-of-type { border-bottom: none; }
     .pkg-item input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
+      width: 22px; height: 22px;
       accent-color: var(--plum);
       flex-shrink: 0;
       cursor: pointer;
     }
     .pkg-item-img {
-      width: 42px;
-      height: 42px;
+      width: 42px; height: 42px;
       border-radius: 10px;
       object-fit: cover;
       object-position: center 20%;
@@ -428,19 +368,8 @@
       flex-shrink: 0;
       background: #F4E6CE;
     }
-    .pkg-item-name {
-      flex: 1;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .pkg-item-price {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--plum);
-      white-space: nowrap;
-    }
+    .pkg-item-name { flex: 1; font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .pkg-item-price { font-size: 15.5px; font-weight: 800; color: var(--plum); white-space: nowrap; }
 
     .pkg-summary {
       background: linear-gradient(135deg, #3B0D32, #5C164E);
@@ -450,22 +379,12 @@
       margin-top: 14px;
       border: 1.5px solid var(--gold);
     }
-    .pkg-sum-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 15px;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
+    .pkg-sum-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; font-weight: 600; }
     .pkg-sum-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-bright);
+      display: flex; justify-content: space-between;
+      font-size: 20px; font-weight: 800; color: var(--gold-bright);
       border-top: 1px dashed rgba(255, 215, 112, 0.45);
-      padding-top: 8px;
-      margin-top: 6px;
+      padding-top: 8px; margin-top: 6px;
     }
 
     /* Contact Card */
@@ -493,7 +412,6 @@
       white-space: nowrap;
     }
 
-    /* Inputs */
     .field {
       width: 100%;
       padding: 13px 14px;
@@ -507,23 +425,14 @@
     }
     .field:focus { outline: none; border-color: var(--plum); }
 
-    /* VIP Stamps */
-    .stamps-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
+    .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
     .stamp {
       aspect-ratio: 1;
       border-radius: 50%;
       border: 2px dashed var(--gold);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
       color: var(--muted);
       background: var(--surface-soft);
     }
@@ -534,14 +443,7 @@
       box-shadow: 0 4px 10px rgba(200, 150, 46, 0.35);
     }
 
-    /* Order Tracker Steps */
-    .track-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin: 14px 0;
-      text-align: center;
-    }
+    .track-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0; text-align: center; }
     .t-step {
       padding: 8px 4px;
       border-radius: 10px;
@@ -551,80 +453,35 @@
       color: var(--muted);
       border: 1px solid var(--border);
     }
-    .t-step.done {
-      background: linear-gradient(135deg, #5C164E, #3B0D32);
-      color: #FCE39D;
-      border-color: var(--gold);
-    }
+    .t-step.done { background: linear-gradient(135deg, #5C164E, #3B0D32); color: #FCE39D; border-color: var(--gold); }
 
-    /* Spin Wheel */
-    .wheel-wrap {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      margin: 14px auto;
-    }
+    .wheel-wrap { position: relative; width: 280px; height: 280px; margin: 14px auto; }
     .wheel-pointer {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
       width: 0; height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-top: 24px solid var(--plum);
-      z-index: 5;
+      border-left: 14px solid transparent; border-right: 14px solid transparent;
+      border-top: 24px solid var(--plum); z-index: 5;
     }
-    #wheelCanvas {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      border: 5px solid var(--gold);
-      box-shadow: 0 8px 20px rgba(92, 22, 78, 0.2);
-    }
+    #wheelCanvas { width: 280px; height: 280px; border-radius: 50%; border: 5px solid var(--gold); box-shadow: 0 8px 20px rgba(92, 22, 78, 0.2); }
 
-    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 70;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
       background: #FFFFFF;
       border-top: 1.5px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px 8px;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
     }
     .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      padding: 6px 2px;
-      border-radius: 12px;
-      cursor: pointer;
+      background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: inherit; font-size: 12px; font-weight: 800;
+      color: var(--muted); padding: 6px 2px; border-radius: 12px; cursor: pointer;
     }
     .nav-btn .ico { font-size: 20px; }
-    .nav-btn.active {
-      background: var(--surface-soft);
-      color: var(--plum);
-    }
+    .nav-btn.active { background: var(--surface-soft); color: var(--plum); }
 
-    .badge-ok {
-      display: inline-block;
-      background: #DCFCE7;
-      color: #166534;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
+    .badge-ok { display: inline-block; background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
     .muted-note { font-size: 13.5px; color: var(--muted); font-weight: 600; }
   </style>
 </head>
@@ -636,7 +493,7 @@
     <button class="install-btn" id="installBtn" onclick="triggerInstall()" data-te="ఇన్‌స్టాల్" data-en="Install App">ఇన్‌స్టాల్</button>
   </div>
 
-  <!-- Top Black & Gold Header -->
+  <!-- Top Black & Gold Brand Header (Single Heading) -->
   <header class="topbar">
     <div class="brand-wrap">
       <img src="./1798587940306.png" alt="Elite Glam Studio Logo" class="brand-logo" />
@@ -651,40 +508,35 @@
     <button class="lang-btn" id="langToggleBtn" onclick="toggleLang()">English</button>
   </header>
 
-  <main class="container">
+  <!-- ==================== TAB 1: HOME ==================== -->
+  <section id="tab-home" class="tab-panel active">
 
-    <!-- ==================== TAB 1: HOME ==================== -->
-    <section id="tab-home" class="tab-panel active">
-
-      <!-- Grand Colorful Hero Banner + Black-Gold Brand Strip -->
-      <div class="card hero-card">
-        <div class="hero-img-wrap">
-          <img
-            src="https://images.pexels.com/photos/8068661/pexels-photo-8068661.jpeg?auto=compress&cs=tinysrgb&w=1000"
-            onerror="this.src='./1798587940306.png'"
-            alt="Elite Glam Studio Luxury Interior"
-            class="hero-img"
-          />
-          <div class="hero-badge" data-te="👑 మహిళల ప్రత్యేక స్టూడియో • శ్యామల నగర్, గుంటూరు" data-en="👑 Exclusive Ladies Studio • Syamala Nagar, Guntur">👑 మహిళల ప్రత్యేక స్టూడియో • శ్యామల నగర్, గుంటూరు</div>
+    <!-- FULL-BLEED GRAND HERO BANNER -->
+    <div class="grand-hero">
+      <img
+        src="./hero.png"
+        onerror="this.src='https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=1400&q=90'"
+        alt="Elite Glam Studio & Fancy Collections Grand Showroom"
+        class="grand-hero-img"
+      />
+      <div class="grand-hero-top-pill" data-te="👑 మహిళల ప్రత్యేక స్టూడియో • గుంటూరు" data-en="👑 Exclusive Ladies Studio • Guntur">👑 మహిళల ప్రత్యేక స్టూడియో • గుంటూరు</div>
+      <div class="grand-hero-overlay">
+        <div class="hero-rating-chip">⭐ 5.0 Google Rating • 61 Reviews</div>
+        <div class="hero-tagline">Beauty &amp; Bridal Services • Jewellery • Sarees and Dresses • Designer Boutique</div>
+        <div class="btn-row">
+          <a class="btn btn-wa" href="https://wa.me/917013644335?text=నమస్కారం%20Elite%20Glam%20Studio,%20బుకింగ్%20గురించి%20వివరాలు%20కావాలి." target="_blank" rel="noopener" data-te="💬 WhatsApp బుకింగ్" data-en="💬 WhatsApp Booking">💬 WhatsApp బుకింగ్</a>
+          <button class="btn btn-gold" onclick="switchTab('vip')" data-te="👑 నా VIP కార్డ్" data-en="👑 My VIP Card">👑 నా VIP కార్డ్</button>
         </div>
+      </div>
+    </div>
 
-        <div class="hero-brand-plate">
-          <div class="hero-rating-pill">⭐ 5.0 Google Rating • 61 Reviews</div>
-          <h1 class="hero-title-gold">Elite Glam Studio &amp; Fancy Collections</h1>
-          <div class="hero-services-line">Beauty &amp; Bridal Services • Jewellery • Sarees and Dresses • Designer Boutique</div>
-        </div>
+    <main class="container">
 
-        <div class="hero-body">
-          <div class="info-box">
-            <p data-te="📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్ (రవీంద్ర నగర్), గుంటూరు – 522006" data-en="📍 1st Floor, Syamala Nagar Main Road (Ravindra Nagar), Guntur – 522006">📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్ (రవీంద్ర నగర్), గుంటూరు – 522006</p>
-            <p data-te="🕒 సోమ–శని: 9:30 AM – 9:00 PM | ఆది: 9:30 AM – 8:00 PM" data-en="🕒 Mon–Sat: 9:30 AM – 9:00 PM | Sun: 9:30 AM – 8:00 PM">🕒 సోమ–శని: 9:30 AM – 9:00 PM | ఆది: 9:30 AM – 8:00 PM</p>
-            <a href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" rel="noopener" data-te="🗺️ Google Maps లొకేషన్ & రియల్ ఫోటోలు" data-en="🗺️ Google Maps Location & Real Photos">🗺️ Google Maps లొకేషన్ &amp; రియల్ ఫోటోలు</a>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-wa" href="https://wa.me/917013644335?text=నమస్కారం%20Elite%20Glam%20Studio,%20బుకింగ్%20గురించి%20వివరాలు%20కావాలి." target="_blank" rel="noopener" data-te="💬 WhatsApp బుకింగ్" data-en="💬 WhatsApp Booking">💬 WhatsApp బుకింగ్</a>
-            <button class="btn btn-gold" onclick="switchTab('vip')" data-te="👑 నా VIP కార్డ్" data-en="👑 My VIP Card">👑 నా VIP కార్డ్</button>
-          </div>
-        </div>
+      <!-- Address & Timings Strip -->
+      <div class="info-box">
+        <p data-te="📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్ (రవీంద్ర నగర్), గుంటూరు – 522006" data-en="📍 1st Floor, Syamala Nagar Main Road (Ravindra Nagar), Guntur – 522006">📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్ (రవీంద్ర నగర్), గుంటూరు – 522006</p>
+        <p data-te="🕒 సోమ–శని: 9:30 AM – 9:00 PM | ఆది: 9:30 AM – 8:00 PM" data-en="🕒 Mon–Sat: 9:30 AM – 9:00 PM | Sun: 9:30 AM – 8:00 PM">🕒 సోమ–శని: 9:30 AM – 9:00 PM | ఆది: 9:30 AM – 8:00 PM</p>
+        <a href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" rel="noopener" data-te="🗺️ Google Maps లొకేషన్ & రియల్ ఫోటోలు" data-en="🗺️ Google Maps Location & Real Photos">🗺️ Google Maps లొకేషన్ &amp; రియల్ ఫోటోలు</a>
       </div>
 
       <!-- 4 Core Services Heading -->
@@ -814,7 +666,6 @@
         <h2 style="font-size:20px; color:var(--plum-dark); margin-bottom:4px;" data-te="💍 స్మార్ట్ బ్రైడల్ & ఫెస్టివల్ ప్యాకేజీ" data-en="💍 Smart Bridal & Festival Package">💍 స్మార్ట్ బ్రైడల్ &amp; ఫెస్టివల్ ప్యాకేజీ</h2>
         <p class="muted-note" data-te="3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!" data-en="Select 3 or more services to unlock an automatic 10% Combo Discount!">3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!</p>
 
-        <!-- Category 1 -->
         <div class="pkg-cat-head">
           <img class="pkg-cat-thumb" src="https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=300&q=80" onerror="this.src='./1798587940306.png'" alt="Beauty" />
           <div class="pkg-cat-title">💄 Beauty &amp; Bridal Services</div>
@@ -838,7 +689,6 @@
           <span class="pkg-item-price">₹1,200</span>
         </label>
 
-        <!-- Category 2 -->
         <div class="pkg-cat-head">
           <img class="pkg-cat-thumb" src="https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Jewellery" />
           <div class="pkg-cat-title">💎 Jewellery</div>
@@ -856,7 +706,6 @@
           <span class="pkg-item-price">₹750</span>
         </label>
 
-        <!-- Category 3 -->
         <div class="pkg-cat-head">
           <img class="pkg-cat-thumb" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80" onerror="this.src='./1798587940306.png'" alt="Sarees" />
           <div class="pkg-cat-title">👗 Sarees and Dresses</div>
@@ -874,7 +723,6 @@
           <span class="pkg-item-price">₹1,500</span>
         </label>
 
-        <!-- Category 4 -->
         <div class="pkg-cat-head">
           <img class="pkg-cat-thumb" src="https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=300" onerror="this.src='./1798587940306.png'" alt="Boutique" />
           <div class="pkg-cat-title">🧵 Designer Boutique</div>
@@ -915,10 +763,9 @@
         </div>
       </div>
 
-      <!-- Contact Card (Primary first, Support second) -->
+      <!-- Contact Card -->
       <div class="card">
         <h2 style="font-size:19px; color:var(--plum-dark); margin-bottom:10px;" data-te="📞 మమ్మల్ని సంప్రదించండి" data-en="📞 Contact Us">📞 మమ్మల్ని సంప్రదించండి</h2>
-
         <div class="contact-row">
           <div>
             <div class="contact-label" data-te="బుకింగ్స్, WhatsApp & విచారణ (సంగీత)" data-en="Bookings, WhatsApp & Enquiries (Sangeetha)">బుకింగ్స్, WhatsApp &amp; విచారణ (సంగీత)</div>
@@ -926,7 +773,6 @@
           </div>
           <a href="tel:+917013644335" class="call-chip" data-te="📞 కాల్" data-en="📞 Call">📞 కాల్</a>
         </div>
-
         <div class="contact-row">
           <div>
             <div class="contact-label">Support</div>
@@ -934,16 +780,17 @@
           </div>
           <a href="tel:+916302682115" class="call-chip" data-te="📞 కాల్" data-en="📞 Call">📞 కాల్</a>
         </div>
-
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-outline" href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" rel="noopener" data-te="📍 Google Maps" data-en="📍 Google Maps">📍 Google Maps</a>
+          <a class="btn btn-outline" href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" rel="noopener">📍 Google Maps</a>
           <a class="btn btn-plum" href="https://www.instagram.com/elite_glam_studio_?igsh=MXdkazB5YzQ0cXN0cg==" target="_blank" rel="noopener">📸 Instagram</a>
         </div>
       </div>
-    </section>
+    </main>
+  </section>
 
-    <!-- ==================== TAB 2: VIP LOYALTY CARD ==================== -->
-    <section id="tab-vip" class="tab-panel">
+  <!-- ==================== TAB 2: VIP LOYALTY CARD ==================== -->
+  <section id="tab-vip" class="tab-panel">
+    <main class="container">
       <div class="card">
         <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:6px;" data-te="👑 రాయల్ VIP లాయల్టీ కార్డ్" data-en="👑 Royal VIP Loyalty Card">👑 రాయల్ VIP లాయల్టీ కార్డ్</h2>
         <p class="muted-note" style="margin-bottom:12px;" data-te="ప్రతి 5 విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ లేదా హెయిర్ స్పా!" data-en="Get a FREE Gold Facial or Hair Spa after every 5 visits!">ప్రతి 5 విజిట్ల తర్వాత ఉచిత గోల్డ్ ఫేషియల్ లేదా హెయిర్ స్పా!</p>
@@ -959,10 +806,12 @@
           <p id="vipMsg" class="muted-note" style="text-align:center;"></p>
         </div>
       </div>
-    </section>
+    </main>
+  </section>
 
-    <!-- ==================== TAB 3: BOUTIQUE TRACKER ==================== -->
-    <section id="tab-track" class="tab-panel">
+  <!-- ==================== TAB 3: BOUTIQUE TRACKER ==================== -->
+  <section id="tab-track" class="tab-panel">
+    <main class="container">
       <div class="card">
         <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:6px;" data-te="🧵 డిజైనర్ బొటిక్ ఆర్డర్ ట్రాకర్" data-en="🧵 Designer Boutique Order Tracker">🧵 డిజైనర్ బొటిక్ ఆర్డర్ ట్రాకర్</h2>
         <p class="muted-note" style="margin-bottom:12px;" data-te="మీ బ్లౌజ్, లెహంగా లేదా ఫ్రాక్ స్టిచింగ్ స్టేటస్ లైవ్‌లో చూడండి." data-en="Track your Blouse, Lehenga or Frock stitching status live.">మీ బ్లౌజ్, లెహంగా లేదా ఫ్రాక్ స్టిచింగ్ స్టేటస్ లైవ్‌లో చూడండి.</p>
@@ -980,10 +829,12 @@
           <a id="trWaLink" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-te="💬 బొటిక్ WhatsApp విచారణ" data-en="💬 Boutique WhatsApp Enquiry">💬 బొటిక్ WhatsApp విచారణ</a>
         </div>
       </div>
-    </section>
+    </main>
+  </section>
 
-    <!-- ==================== TAB 4: SPIN & WIN ==================== -->
-    <section id="tab-spin" class="tab-panel">
+  <!-- ==================== TAB 4: SPIN & WIN ==================== -->
+  <section id="tab-spin" class="tab-panel">
+    <main class="container">
       <div class="card" style="text-align:center;">
         <h2 style="font-size:21px; color:var(--plum-dark); margin-bottom:4px;" data-te="🎁 స్పిన్ & విన్ లక్కీ ఆఫర్" data-en="🎁 Spin & Win Lucky Offer">🎁 స్పిన్ &amp; విన్ లక్కీ ఆఫర్</h2>
         <p class="muted-note" style="margin-bottom:12px;" data-te="ఒక మొబైల్ నంబర్‌కు ఒక స్పిన్ — తక్షణ కూపన్ గెలుచుకోండి!" data-en="One spin per phone number — win an instant coupon!">ఒక మొబైల్ నంబర్‌కు ఒక స్పిన్ — తక్షణ కూపన్ గెలుచుకోండి!</p>
@@ -1000,10 +851,12 @@
           <a id="spinWaBtn" class="btn btn-wa btn-full" target="_blank" rel="noopener" data-te="💬 WhatsApp లో కూపన్ క్లెయిమ్ చేయండి" data-en="💬 Claim Coupon on WhatsApp">💬 WhatsApp లో కూపన్ క్లెయిమ్ చేయండి</a>
         </div>
       </div>
-    </section>
+    </main>
+  </section>
 
-    <!-- ==================== TAB 5: STAFF ADMIN ==================== -->
-    <section id="tab-admin" class="tab-panel">
+  <!-- ==================== TAB 5: STAFF ADMIN ==================== -->
+  <section id="tab-admin" class="tab-panel">
+    <main class="container">
       <div class="card" id="adminLockBox">
         <h2 style="font-size:20px; color:var(--plum-dark); margin-bottom:8px;" data-te="🔐 స్టాఫ్ అడ్మిన్ లాగిన్" data-en="🔐 Staff Admin Login">🔐 స్టాఫ్ అడ్మిన్ లాగిన్</h2>
         <input type="password" id="adminPin" class="field" placeholder="PIN ఎంటర్ చేయండి" inputmode="numeric" />
@@ -1011,7 +864,6 @@
       </div>
 
       <div id="adminPanel" style="display:none;">
-        <!-- VIP Update -->
         <div class="card">
           <h3 style="color:var(--plum-dark); margin-bottom:10px;">👑 VIP స్టాంప్ &amp; వాలెట్ అప్‌డేట్</h3>
           <input type="tel" id="admVipPhone" class="field" placeholder="కస్టమర్ మొబైల్ (10 అంకెలు)" maxlength="10" />
@@ -1023,7 +875,6 @@
           <button class="btn btn-gold btn-full" onclick="saveVipAdmin()">💾 VIP సేవ్ చేయండి</button>
         </div>
 
-        <!-- Boutique Order Update -->
         <div class="card">
           <h3 style="color:var(--plum-dark); margin-bottom:10px;">🧵 బొటిక్ ఆర్డర్ అప్‌డేట్</h3>
           <input type="text" id="admOrdId" class="field" placeholder="ఆర్డర్ ID (ఉదా: EGS-101)" />
@@ -1041,39 +892,22 @@
           <button class="btn btn-wa btn-full" style="margin-top:8px;" onclick="sendReadyAlert()">📲 "బ్లౌజ్ రెడీ" WhatsApp మెసేజ్</button>
         </div>
 
-        <!-- Google Sheets Sync -->
         <div class="card">
           <h3 style="color:var(--plum-dark); margin-bottom:8px;">☁️ Google Sheets Apps Script URL</h3>
           <input type="url" id="sheetUrlInput" class="field" placeholder="https://script.google.com/macros/s/.../exec" />
           <button class="btn btn-outline btn-full" onclick="saveSheetUrl()">🔗 లింక్ సేవ్ చేయండి</button>
         </div>
       </div>
-    </section>
-
-  </main>
+    </main>
+  </section>
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-      <span class="ico">🏠</span>
-      <span data-te="హోమ్" data-en="Home">హోమ్</span>
-    </button>
-    <button class="nav-btn" id="nav-vip" onclick="switchTab('vip')">
-      <span class="ico">👑</span>
-      <span data-te="VIP కార్డ్" data-en="VIP Card">VIP కార్డ్</span>
-    </button>
-    <button class="nav-btn" id="nav-track" onclick="switchTab('track')">
-      <span class="ico">🧵</span>
-      <span data-te="ట్రాక్" data-en="Track">ట్రాక్</span>
-    </button>
-    <button class="nav-btn" id="nav-spin" onclick="switchTab('spin')">
-      <span class="ico">🎁</span>
-      <span data-te="స్పిన్" data-en="Spin">స్పిన్</span>
-    </button>
-    <button class="nav-btn" id="nav-admin" onclick="switchTab('admin')">
-      <span class="ico">🔐</span>
-      <span data-te="అడ్మిన్" data-en="Admin">అడ్మిన్</span>
-    </button>
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="ico">🏠</span><span data-te="హోమ్" data-en="Home">హోమ్</span></button>
+    <button class="nav-btn" id="nav-vip" onclick="switchTab('vip')"><span class="ico">👑</span><span data-te="VIP కార్డ్" data-en="VIP Card">VIP కార్డ్</span></button>
+    <button class="nav-btn" id="nav-track" onclick="switchTab('track')"><span class="ico">🧵</span><span data-te="ట్రాక్" data-en="Track">ట్రాక్</span></button>
+    <button class="nav-btn" id="nav-spin" onclick="switchTab('spin')"><span class="ico">🎁</span><span data-te="స్పిన్" data-en="Spin">స్పిన్</span></button>
+    <button class="nav-btn" id="nav-admin" onclick="switchTab('admin')"><span class="ico">🔐</span><span data-te="అడ్మిన్" data-en="Admin">అడ్మిన్</span></button>
   </nav>
 
   <script>
@@ -1082,7 +916,6 @@
     let currentLang = "te";
     let deferredPrompt = null;
 
-    // Register Service Worker & PWA Install Banner
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
@@ -1102,7 +935,6 @@
       }
     }
 
-    // Language Toggle
     function toggleLang() {
       currentLang = currentLang === "te" ? "en" : "te";
       document.getElementById("langToggleBtn").textContent = currentLang === "te" ? "English" : "తెలుగు";
@@ -1111,7 +943,6 @@
       });
     }
 
-    // Tab Navigation
     function switchTab(id) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -1121,7 +952,6 @@
       if (id === "spin") drawWheel();
     }
 
-    // Smart Package Calculator
     function calcPackage() {
       const checks = Array.from(document.querySelectorAll(".pkg-chk:checked"));
       let sum = 0;
@@ -1132,12 +962,10 @@
       document.getElementById("pkgDisc").textContent = "₹" + disc.toLocaleString("en-IN");
       document.getElementById("pkgTotal").textContent = "₹" + total.toLocaleString("en-IN");
     }
+
     function sendPackageWA() {
       const checks = Array.from(document.querySelectorAll(".pkg-chk:checked"));
-      if (!checks.length) {
-        alert("దయచేసి కనీసం ఒక సేవను ఎంచుకోండి.");
-        return;
-      }
+      if (!checks.length) { alert("దయచేసి కనీసం ఒక సేవను ఎంచుకోండి."); return; }
       const list = checks.map(c => "• " + c.dataset.name + " (₹" + c.dataset.price + ")").join("\n");
       const total = document.getElementById("pkgTotal").textContent;
       const disc = document.getElementById("pkgDisc").textContent;
@@ -1145,20 +973,15 @@
       window.open(`https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    // LocalStorage Helpers
-    function getDB(key, def) {
-      try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
-    }
+    function getDB(key, def) { try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; } }
     function setDB(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-    // Seed sample demo order
     if (!localStorage.getItem("egs_orders")) {
       setDB("egs_orders", {
         "EGS-101": { id: "EGS-101", phone: "7013644335", item: "మగ్గం వర్క్ బ్రైడల్ బ్లౌజ్", date: "05 Jan", stage: 3 }
       });
     }
 
-    // VIP Card
     function checkVIP() {
       const phone = document.getElementById("vipPhone").value.trim();
       if (phone.length < 10) { alert("దయచేసి 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."); return; }
@@ -1180,7 +1003,6 @@
       document.getElementById("vipResult").style.display = "block";
     }
 
-    // Boutique Tracker
     const STAGES = ["Received", "Cutting", "Stitching", "Finishing", "Ready"];
     function trackOrder() {
       const q = document.getElementById("trackInput").value.trim().toUpperCase();
@@ -1192,13 +1014,11 @@
       document.getElementById("trStageBadge").textContent = STAGES[found.stage];
       document.getElementById("trItem").textContent = "🧵 " + found.item;
       document.getElementById("trDate").textContent = "📅 డెలివరీ తేదీ: " + found.date;
-      const stepsEl = document.getElementById("trSteps");
-      stepsEl.innerHTML = STAGES.map((s, idx) => `<div class="t-step ${idx <= found.stage ? 'done' : ''}">${s}</div>`).join("");
+      document.getElementById("trSteps").innerHTML = STAGES.map((s, idx) => `<div class="t-step ${idx <= found.stage ? 'done' : ''}">${s}</div>`).join("");
       document.getElementById("trWaLink").href = `https://wa.me/${PRIMARY_WA}?text=${encodeURIComponent("నమస్కారం! నా బొటిక్ ఆర్డర్ " + found.id + " స్టేటస్ తెలుసుకోవాలి.")}`;
       document.getElementById("trackResult").style.display = "block";
     }
 
-    // Spin & Win Wheel
     const PRIZES = ["10% OFF Bridal", "₹150 OFF Facial", "Free Eyebrows", "₹200 OFF Maggam", "Free Nail Art", "15% OFF Jewellery"];
     const COLORS = ["#5C164E", "#D4AF37", "#7A1F68", "#E6B84C", "#470E3C", "#C28A22"];
     let wheelAngle = 0, spinning = false;
@@ -1232,10 +1052,7 @@
       const phone = document.getElementById("spinPhone").value.trim();
       if (phone.length < 10) { alert("స్పిన్ చేయడానికి 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."); return; }
       const spins = getDB("egs_spins", {});
-      if (spins[phone]) {
-        showSpinWin(spins[phone].prize, spins[phone].code);
-        return;
-      }
+      if (spins[phone]) { showSpinWin(spins[phone].prize, spins[phone].code); return; }
       spinning = true;
       const extra = (5 + Math.random() * 4) * 2 * Math.PI;
       const startAngle = wheelAngle;
@@ -1269,7 +1086,6 @@
       document.getElementById("spinResult").style.display = "block";
     }
 
-    // Staff Admin
     function unlockAdmin() {
       if (document.getElementById("adminPin").value.trim() === ADMIN_PIN) {
         document.getElementById("adminLockBox").style.display = "none";
