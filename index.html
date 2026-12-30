@@ -16,9 +16,11 @@ body{font-family:'Noto Sans Telugu','Poppins',sans-serif;background:var(--bg);co
 a{color:inherit;text-decoration:none}
 button,input,select{font-family:inherit}
 
+/* Install Banner */
 #installBar{display:none;background:linear-gradient(90deg,#2B0724,#4F1042);color:#FFF8E7;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(212,175,55,.45);font-size:14px;font-weight:600}
 #installBar button{background:linear-gradient(135deg,#F6E27A,#C99726);color:#1A0915;border:none;padding:7px 14px;border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
 
+/* Sticky Black & Gold Header */
 .topbar{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,#080607 0%,#140D11 100%);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px solid rgba(212,175,55,.55);box-shadow:0 4px 16px rgba(0,0,0,.38)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 12px rgba(212,175,55,.45);flex-shrink:0;background:#000}
@@ -28,6 +30,7 @@ button,input,select{font-family:inherit}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:#2ECC71;display:inline-block}
 .lang-btn{background:linear-gradient(135deg,#F6E27A,#C99726);color:#1B0A16;border:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 8px rgba(212,175,55,.35)}
 
+/* Hero 3-Slide Carousel */
 .hero-wrap{position:relative;width:100%;height:440px;overflow:hidden;background:#12080F}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .3s ease-in-out;pointer-events:none}
 .hero-slide.active{opacity:1;pointer-events:auto}
@@ -45,6 +48,7 @@ button,input,select{font-family:inherit}
 .btn-wa{background:linear-gradient(135deg,#18A458,#0F7A3F);color:#fff;border:none;padding:12px 10px;border-radius:13px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .btn-vip{background:linear-gradient(135deg,#F6E27A,#C99726);color:#1D0A17;border:none;padding:12px 10px;border-radius:13px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 
+/* Layout Containers */
 .wrap{padding:14px 12px;max-width:560px;margin:0 auto}
 .tab-pane{display:none}
 .tab-pane.active{display:block}
@@ -52,17 +56,19 @@ button,input,select{font-family:inherit}
 .info-strip p{font-size:14.5px;line-height:1.65;color:#2D1A28;font-weight:700}
 .maps-link{display:inline-block;margin-top:7px;color:var(--plum2);font-weight:800;font-size:15px;text-decoration:underline}
 
+/* Section Banner */
 .sec-banner{background:linear-gradient(135deg,#160B12,#2B0724);border:1.5px solid rgba(212,175,55,.65);border-radius:16px;padding:15px 14px;text-align:center;margin:16px 0 14px;box-shadow:0 6px 18px rgba(43,7,36,.16)}
 .sec-banner h2{font-size:20px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
 .sec-banner p{font-size:14px;color:#F5E8D3;margin-top:4px;font-weight:600}
 
+/* 4 Luxury Service Cards */
 .svc-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 6px 18px rgba(43,7,36,.07)}
 .svc-head{background:linear-gradient(135deg,var(--plum),var(--plum2));padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--gold)}
 .svc-head-l{display:flex;align-items:center;gap:9px;min-width:0}
 .svc-num{background:linear-gradient(135deg,#F6E27A,#C99726);color:#1D0A17;font-weight:800;font-size:13.5px;padding:4px 10px;border-radius:999px;flex-shrink:0}
 .svc-head h3{font-family:'Cinzel','Noto Sans Telugu',serif;font-size:17.5px;font-weight:800;color:#FFF5D6;line-height:1.22}
 .svc-pill{border:1px solid rgba(246,226,122,.65);color:#F6E27A;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.svc-hero{width:100%;height:230px;object-fit:cover;object-position:center 20%;display:block;background:#1A0D16}
+.svc-hero{width:100%;height:225px;object-fit:cover;object-position:center 20%;display:block;background:#1A0D16}
 .svc-body{padding:14px}
 .svc-desc{font-size:14.5px;color:#352130;line-height:1.65;font-weight:600;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--border)}
 .sub-label{font-size:14px;font-weight:800;color:var(--gold-dark);margin-bottom:10px;display:flex;align-items:center;gap:5px}
@@ -71,6 +77,7 @@ button,input,select{font-family:inherit}
 .sub-tile img{width:100%;height:96px;object-fit:cover;object-position:center 20%;display:block;background:#22121D}
 .sub-tile span{display:block;padding:8px 5px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.32}
 
+/* Smart Package Calculator */
 .calc-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:15px;margin:18px 0;box-shadow:0 6px 18px rgba(43,7,36,.07)}
 .calc-title{font-size:19px;font-weight:800;color:var(--plum);margin-bottom:5px}
 .calc-sub{font-size:14px;color:var(--muted);margin-bottom:14px;font-weight:600;line-height:1.5}
@@ -90,6 +97,7 @@ button,input,select{font-family:inherit}
 .calc-line{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;font-weight:600}
 .calc-total{font-size:20px;font-weight:800;color:var(--gold2);border-top:1px solid rgba(255,255,255,.22);padding-top:8px;margin-top:7px}
 
+/* Contact Card */
 .contact-card{background:linear-gradient(135deg,#180B14,#2E0B26);color:#FFF8E7;border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
 .contact-card h3{color:var(--gold2);font-size:18.5px;margin-bottom:12px}
 .c-row{display:flex;flex-direction:column;gap:10px}
@@ -99,6 +107,7 @@ button,input,select{font-family:inherit}
 .c-support{background:rgba(255,255,255,.1);border:1px solid rgba(246,226,122,.45);color:#FFF5D6;font-size:14.5px}
 .c-insta{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;font-size:14.5px}
 
+/* Cards for VIP, Track, Spin, Admin */
 .box{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(43,7,36,.07)}
 .box h3{font-size:18.5px;font-weight:800;color:var(--plum);margin-bottom:9px}
 .box-sub{font-size:14.5px;color:var(--muted);margin-bottom:12px;line-height:1.55;font-weight:600}
@@ -115,6 +124,7 @@ button,input,select{font-family:inherit}
 .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--plum);z-index:5}
 #wheelCanvas{width:270px;height:270px;border-radius:50%;border:5px solid var(--gold);box-shadow:0 8px 22px rgba(43,7,36,.25)}
 
+/* Bottom Navigation */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:120;background:#FFFDF9;border-top:1.5px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px 10px;box-shadow:0 -4px 16px rgba(43,7,36,.08)}
 .nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:800;color:#6E5A68;cursor:pointer;padding:5px 2px;border-radius:10px}
 .nav button.active{background:#FBF2E3;color:var(--plum)}
@@ -184,25 +194,25 @@ button,input,select{font-family:inherit}
       <p data-te="ఒకే చోట లగ్జరీ బ్రైడల్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్" data-en="Luxury Bridal, Jewellery, Sarees &amp; Designer Boutique Under One Roof">ఒకే చోట లగ్జరీ బ్రైడల్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్</p>
     </div>
 
-    <!-- 01 Beauty & Bridal Services (Zero Upload, Distinct Photos) -->
+    <!-- 01 Beauty & Bridal Services (All Unique Photos) -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">01</span><h3>Beauty &amp; Bridal Services</h3></div>
         <span class="svc-pill" data-te="మహిళలకు మాత్రమే" data-en="Ladies Only">మహిళలకు మాత్రమే</span>
       </div>
-      <img class="svc-hero" src="https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Beauty & Bridal Services">
+      <img class="svc-hero" src="./bridal_card.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=900'" alt="Beauty & Bridal Services">
       <div class="svc-body">
         <p class="svc-desc" data-te="HD &amp; ఎయిర్‌బ్రష్ బ్రైడల్ మేకప్, గోల్డ్/డైమండ్ ఫేషియల్స్, హెయిర్ స్పా &amp; స్టైలింగ్, పెడిక్యూర్, మానిక్యూర్ &amp; మెహందీ." data-en="HD &amp; Airbrush Bridal Makeup, Gold/Diamond Facials, Hair Spa &amp; Styling, Pedicure, Manicure &amp; Mehndi.">HD &amp; ఎయిర్‌బ్రష్ బ్రైడల్ మేకప్, గోల్డ్/డైమండ్ ఫేషియల్స్, హెయిర్ స్పా &amp; స్టైలింగ్, పెడిక్యూర్, మానిక్యూర్ &amp; మెహందీ.</p>
         <div class="sub-label" data-te="✦ ప్రత్యేక సేవలు" data-en="✦ Featured Services">✦ ప్రత్యేక సేవలు</div>
         <div class="sub-grid">
-          <div class="sub-tile"><img src="./hero1.png" alt="HD Makeup"><span data-te="HD బ్రైడల్ మేకప్" data-en="HD Bridal Makeup">HD బ్రైడల్ మేకప్</span></div>
+          <div class="sub-tile"><img src="https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=600" alt="HD Makeup"><span data-te="HD బ్రైడల్ మేకప్" data-en="HD Bridal Makeup">HD బ్రైడల్ మేకప్</span></div>
           <div class="sub-tile"><img src="https://images.pexels.com/photos/3762562/pexels-photo-3762562.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gold Facials"><span data-te="గోల్డ్ &amp; గ్లో ఫేషియల్స్" data-en="Gold &amp; Glow Facials">గోల్డ్ &amp; గ్లో ఫేషియల్స్</span></div>
           <div class="sub-tile"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Hair Styling"><span data-te="హెయిర్ స్పా &amp; స్టైలింగ్" data-en="Hair Spa &amp; Styling">హెయిర్ స్పా &amp; స్టైలింగ్</span></div>
         </div>
       </div>
     </div>
 
-    <!-- 02 Jewellery (Zero Upload, Distinct Photos) -->
+    <!-- 02 Jewellery (All Unique Photos) -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">02</span><h3>Jewellery</h3></div>
@@ -214,13 +224,13 @@ button,input,select{font-family:inherit}
         <div class="sub-label" data-te="✦ జ్యువెలరీ కలెక్షన్స్" data-en="✦ Jewellery Collections">✦ జ్యువెలరీ కలెక్షన్స్</div>
         <div class="sub-grid">
           <div class="sub-tile"><img src="https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bridal Harams"><span data-te="బ్రైడల్ హారాలు &amp; సెట్స్" data-en="Bridal Harams &amp; Sets">బ్రైడల్ హారాలు &amp; సెట్స్</span></div>
-          <div class="sub-tile"><img src="./jhumka.png" alt="Gold Jhumkas"><span data-te="1-గ్రామ్ గోల్డ్ జుంకాస్" data-en="1-Gram Gold Jhumkas">1-గ్రామ్ గోల్డ్ జుంకాస్</span></div>
-          <div class="sub-tile"><img src="./bangles.png" alt="Temple Bangles"><span data-te="బ్యాంగిల్స్ &amp; రింగ్స్" data-en="Bangles &amp; Rings">బ్యాంగిల్స్ &amp; రింగ్స్</span></div>
+          <div class="sub-tile"><img src="./jhumka.png" onerror="this.src='https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=600'" alt="Gold Jhumkas"><span data-te="1-గ్రామ్ గోల్డ్ జుంకాస్" data-en="1-Gram Gold Jhumkas">1-గ్రామ్ గోల్డ్ జుంకాస్</span></div>
+          <div class="sub-tile"><img src="./bangles.png" onerror="this.src='https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=600'" alt="Temple Bangles"><span data-te="బ్యాంగిల్స్ &amp; రింగ్స్" data-en="Bangles &amp; Rings">బ్యాంగిల్స్ &amp; రింగ్స్</span></div>
         </div>
       </div>
     </div>
 
-    <!-- 03 Sarees and Dresses (Zero Upload, Distinct Photos) -->
+    <!-- 03 Sarees and Dresses (All Unique Photos) -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">03</span><h3>Sarees and Dresses</h3></div>
@@ -238,20 +248,20 @@ button,input,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- 04 Designer Boutique (Zero Upload, Distinct Photos) -->
+    <!-- 04 Designer Boutique (All Unique Photos) -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">04</span><h3>Designer Boutique</h3></div>
         <span class="svc-pill" data-te="మగ్గం &amp; స్టిచింగ్" data-en="Maggam &amp; Stitching">మగ్గం &amp; స్టిచింగ్</span>
       </div>
-      <img class="svc-hero" src="https://images.pexels.com/photos/12411113/pexels-photo-12411113.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Designer Boutique">
+      <img class="svc-hero" src="./boutique_card.png" onerror="this.src='https://images.pexels.com/photos/12791960/pexels-photo-12791960.jpeg?auto=compress&cs=tinysrgb&w=900'" alt="Designer Boutique">
       <div class="svc-body">
         <p class="svc-desc" data-te="మగ్గం వర్క్, డిజైనర్ బ్లౌజులు, లెహంగా, పార్టీ డ్రెస్సులు &amp; ఫ్రాక్స్ — Stitching Your Style, Perfectly." data-en="Maggam Work, Designer Blouses, Lehenga, Party Dresses &amp; Frocks — Stitching Your Style, Perfectly.">మగ్గం వర్క్, డిజైనర్ బ్లౌజులు, లెహంగా, పార్టీ డ్రెస్సులు &amp; ఫ్రాక్స్ — Stitching Your Style, Perfectly.</p>
         <div class="sub-label" data-te="✦ బొటిక్ సేవలు" data-en="✦ Boutique Services">✦ బొటిక్ సేవలు</div>
         <div class="sub-grid">
           <div class="sub-tile"><img src="https://images.pexels.com/photos/12791960/pexels-photo-12791960.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Maggam Blouse"><span data-te="మగ్గం వర్క్ &amp; డిజైనర్ బ్లౌజులు" data-en="Maggam &amp; Designer Blouses">మగ్గం వర్క్ &amp; డిజైనర్ బ్లౌజులు</span></div>
-          <div class="sub-tile"><img src="./hero3.png" alt="Designer Dresses"><span data-te="లెహంగా &amp; పార్టీ డ్రెస్సులు" data-en="Lehenga &amp; Party Dresses">లెహంగా &amp; పార్టీ డ్రెస్సులు</span></div>
-          <div class="sub-tile"><img src="./frock.png" alt="Party Frocks"><span data-te="ఫ్రాక్స్" data-en="Frocks">ఫ్రాక్స్</span></div>
+          <div class="sub-tile"><img src="https://images.pexels.com/photos/12411113/pexels-photo-12411113.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lehenga"><span data-te="లెహంగా &amp; పార్టీ డ్రెస్సులు" data-en="Lehenga &amp; Party Dresses">లెహంగా &amp; పార్టీ డ్రెస్సులు</span></div>
+          <div class="sub-tile"><img src="./frock.png" onerror="this.src='https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=600'" alt="Party Frocks"><span data-te="ఫ్రాక్స్" data-en="Frocks">ఫ్రాక్స్</span></div>
         </div>
       </div>
     </div>
@@ -262,19 +272,19 @@ button,input,select{font-family:inherit}
       <div class="calc-sub" data-te="3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!" data-en="Select 3 or more services to unlock an automatic 10% combo discount!">3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!</div>
 
       <div class="cat-box">
-        <div class="cat-head"><img src="https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=200"><div><div class="cat-kicker">CATEGORY 01</div><div class="cat-name">Beauty &amp; Bridal Services</div></div></div>
+        <div class="cat-head"><img src="./bridal_card.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=200'"><div><div class="cat-kicker">CATEGORY 01</div><div class="cat-name">Beauty &amp; Bridal Services</div></div></div>
         <div class="cat-items">
-          <label class="pkg-row"><input type="checkbox" class="pkg" value="8000" data-name="HD Bridal Makeup & Draping" onchange="calcPkg()"><img src="./hero1.png"><span class="pkg-name" data-te="HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్" data-en="HD Bridal Makeup &amp; Draping">HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్</span><span class="pkg-price">₹8,000</span></label>
+          <label class="pkg-row"><input type="checkbox" class="pkg" value="8000" data-name="HD Bridal Makeup & Draping" onchange="calcPkg()"><img src="./hero1.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=200'"><span class="pkg-name" data-te="HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్" data-en="HD Bridal Makeup &amp; Draping">HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్</span><span class="pkg-price">₹8,000</span></label>
           <label class="pkg-row"><input type="checkbox" class="pkg" value="1500" data-name="Gold Facial & Glow Pack" onchange="calcPkg()"><img src="https://images.pexels.com/photos/3762562/pexels-photo-3762562.jpeg?auto=compress&cs=tinysrgb&w=200"><span class="pkg-name" data-te="గోల్డ్ ఫేషియల్ &amp; గ్లో ప్యాక్" data-en="Gold Facial &amp; Glow Pack">గోల్డ్ ఫేషియల్ &amp; గ్లో ప్యాక్</span><span class="pkg-price">₹1,500</span></label>
           <label class="pkg-row"><input type="checkbox" class="pkg" value="1200" data-name="Hair Spa & Styling" onchange="calcPkg()"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=200&q=80"><span class="pkg-name" data-te="హెయిర్ స్పా &amp; స్టైలింగ్" data-en="Hair Spa &amp; Styling">హెయిర్ స్పా &amp; స్టైలింగ్</span><span class="pkg-price">₹1,200</span></label>
         </div>
       </div>
 
       <div class="cat-box">
-        <div class="cat-head"><img src="./hero2.png"><div><div class="cat-kicker">CATEGORY 02</div><div class="cat-name">Jewellery</div></div></div>
+        <div class="cat-head"><img src="./hero2.png" onerror="this.src='https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=200'"><div><div class="cat-kicker">CATEGORY 02</div><div class="cat-name">Jewellery</div></div></div>
         <div class="cat-items">
           <label class="pkg-row"><input type="checkbox" class="pkg" value="2200" data-name="Bridal 1-Gram Gold Haram Set" onchange="calcPkg()"><img src="https://images.pexels.com/photos/28347076/pexels-photo-28347076.jpeg?auto=compress&cs=tinysrgb&w=200"><span class="pkg-name" data-te="బ్రైడల్ 1-గ్రామ్ గోల్డ్ హారం సెట్" data-en="Bridal 1-Gram Gold Haram Set">బ్రైడల్ 1-గ్రామ్ గోల్డ్ హారం సెట్</span><span class="pkg-price">₹2,200</span></label>
-          <label class="pkg-row"><input type="checkbox" class="pkg" value="750" data-name="Temple Jhumkas & Bangles" onchange="calcPkg()"><img src="./jhumka.png"><span class="pkg-name" data-te="టెంపుల్ జుంకాస్ &amp; బ్యాంగిల్స్" data-en="Temple Jhumkas &amp; Bangles">టెంపుల్ జుంకాస్ &amp; బ్యాంగిల్స్</span><span class="pkg-price">₹750</span></label>
+          <label class="pkg-row"><input type="checkbox" class="pkg" value="750" data-name="Temple Jhumkas & Bangles" onchange="calcPkg()"><img src="./jhumka.png" onerror="this.src='https://images.pexels.com/photos/32989027/pexels-photo-32989027.jpeg?auto=compress&cs=tinysrgb&w=200'"><span class="pkg-name" data-te="టెంపుల్ జుంకాస్ &amp; బ్యాంగిల్స్" data-en="Temple Jhumkas &amp; Bangles">టెంపుల్ జుంకాస్ &amp; బ్యాంగిల్స్</span><span class="pkg-price">₹750</span></label>
         </div>
       </div>
 
@@ -282,15 +292,15 @@ button,input,select{font-family:inherit}
         <div class="cat-head"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=200&q=80"><div><div class="cat-kicker">CATEGORY 03</div><div class="cat-name">Sarees and Dresses</div></div></div>
         <div class="cat-items">
           <label class="pkg-row"><input type="checkbox" class="pkg" value="2500" data-name="Pattu / Fancy Saree Collection" onchange="calcPkg()"><img src="https://images.pexels.com/photos/29049358/pexels-photo-29049358.jpeg?auto=compress&cs=tinysrgb&w=200"><span class="pkg-name" data-te="పట్టు / ఫ్యాన్సీ సారీ కలెక్షన్" data-en="Pattu / Fancy Saree Collection">పట్టు / ఫ్యాన్సీ సారీ కలెక్షన్</span><span class="pkg-price">₹2,500</span></label>
-          <label class="pkg-row"><input type="checkbox" class="pkg" value="1500" data-name="Designer Dress / Kurti Set" onchange="calcPkg()"><img src="./hero3.png"><span class="pkg-name" data-te="డిజైనర్ డ్రెస్ / కుర్తీ సెట్" data-en="Designer Dress / Kurti Set">డిజైనర్ డ్రెస్ / కుర్తీ సెట్</span><span class="pkg-price">₹1,500</span></label>
+          <label class="pkg-row"><input type="checkbox" class="pkg" value="1500" data-name="Designer Dress / Kurti Set" onchange="calcPkg()"><img src="./hero3.png" onerror="this.src='https://images.pexels.com/photos/12791957/pexels-photo-12791957.jpeg?auto=compress&cs=tinysrgb&w=200'"><span class="pkg-name" data-te="డిజైనర్ డ్రెస్ / కుర్తీ సెట్" data-en="Designer Dress / Kurti Set">డిజైనర్ డ్రెస్ / కుర్తీ సెట్</span><span class="pkg-price">₹1,500</span></label>
         </div>
       </div>
 
       <div class="cat-box">
-        <div class="cat-head"><img src="https://images.pexels.com/photos/12411113/pexels-photo-12411113.jpeg?auto=compress&cs=tinysrgb&w=200"><div><div class="cat-kicker">CATEGORY 04</div><div class="cat-name">Designer Boutique</div></div></div>
+        <div class="cat-head"><img src="./boutique_card.png" onerror="this.src='https://images.pexels.com/photos/12791960/pexels-photo-12791960.jpeg?auto=compress&cs=tinysrgb&w=200'"><div><div class="cat-kicker">CATEGORY 04</div><div class="cat-name">Designer Boutique</div></div></div>
         <div class="cat-items">
           <label class="pkg-row"><input type="checkbox" class="pkg" value="2500" data-name="Maggam Work & Designer Blouse" onchange="calcPkg()"><img src="https://images.pexels.com/photos/12791960/pexels-photo-12791960.jpeg?auto=compress&cs=tinysrgb&w=200"><span class="pkg-name" data-te="మగ్గం వర్క్ &amp; డిజైనర్ బ్లౌజ్" data-en="Maggam Work &amp; Designer Blouse">మగ్గం వర్క్ &amp; డిజైనర్ బ్లౌజ్</span><span class="pkg-price">₹2,500</span></label>
-          <label class="pkg-row"><input type="checkbox" class="pkg" value="1800" data-name="Lehenga / Party Frock Stitching" onchange="calcPkg()"><img src="./frock.png"><span class="pkg-name" data-te="లెహంగా / ఫ్రాక్ స్టిచింగ్" data-en="Lehenga / Frock Stitching">లెహంగా / ఫ్రాక్ స్టిచింగ్</span><span class="pkg-price">₹1,800</span></label>
+          <label class="pkg-row"><input type="checkbox" class="pkg" value="1800" data-name="Lehenga / Party Frock Stitching" onchange="calcPkg()"><img src="./frock.png" onerror="this.src='https://images.pexels.com/photos/12411113/pexels-photo-12411113.jpeg?auto=compress&cs=tinysrgb&w=200'"><span class="pkg-name" data-te="లెహంగా / ఫ్రాక్ స్టిచింగ్" data-en="Lehenga / Frock Stitching">లెహంగా / ఫ్రాక్ స్టిచింగ్</span><span class="pkg-price">₹1,800</span></label>
         </div>
       </div>
 
