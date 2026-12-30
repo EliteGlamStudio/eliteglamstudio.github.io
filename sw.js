@@ -1,4 +1,4 @@
-const CACHE_NAME = "elite-glam-cache-v2";
+const CACHE_NAME = "elite-glam-cache-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -6,8 +6,7 @@ const STATIC_ASSETS = [
   "./config.js?v=2",
   "./app.js?v=2",
   "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./1798587940306.png"
 ];
 
 self.addEventListener("install", (event) => {
