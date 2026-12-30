@@ -102,6 +102,46 @@
       flex-shrink: 0;
     }
 
+    /* Install App Banner */
+    .install-bar {
+      background: linear-gradient(135deg, var(--plum), var(--plum-dark));
+      color: #FFF;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .install-bar-text { font-size: 14px; font-weight: 700; line-height: 1.3; }
+
+    .install-bar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn-install-sm {
+      background: linear-gradient(135deg, #F3D48B, #D59B34);
+      color: #2A1624;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-close-sm {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .container { max-width: 680px; margin: 0 auto; padding: 16px 14px; }
     .tab-section { display: none; animation: fadeIn 0.25s ease; }
     .tab-section.active { display: block; }
@@ -204,7 +244,6 @@
     .btn-outline { background: #FFF; color: var(--plum-dark); border: 2px solid var(--plum); }
     .btn-full { width: 100%; }
 
-    /* Major Section Heading Card with Photo */
     .section-head-card {
       background: linear-gradient(135deg, #FFF, #FDF3E7);
       border: 2px solid var(--border-gold);
@@ -230,7 +269,6 @@
     .section-head-card h2 { font-size: 20px; font-weight: 800; color: var(--plum-dark); line-height: 1.25; }
     .section-head-card p { font-size: 14.5px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Main Service Cards + Sub-heading Photo Grid */
     .wing-card {
       background: var(--bg-card);
       border: 2px solid var(--border-gold);
@@ -241,7 +279,7 @@
     }
 
     .wing-photo { width: 100%; height: 215px; object-fit: cover; display: block; background: #F5E5CA; }
-    .wing-content { padding: 16px 15px 18px; }
+    .wing-content { padding: 16px 15px 16px; }
 
     .wing-pill {
       display: inline-block;
@@ -268,7 +306,6 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 15px;
     }
 
     .sub-tile {
@@ -281,7 +318,7 @@
 
     .sub-tile img {
       width: 100%;
-      height: 86px;
+      height: 90px;
       object-fit: cover;
       display: block;
       background: #EFE0C8;
@@ -289,7 +326,7 @@
 
     .sub-tile span {
       display: block;
-      padding: 6px 4px;
+      padding: 7px 4px;
       font-size: 12.5px;
       font-weight: 800;
       color: var(--plum-dark);
@@ -485,7 +522,7 @@
 
     .contact-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .contact-primary { background: #ECFDF3; border: 2px solid #86EFAC; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .contact-tech { background: #F8F4F9; border: 1.5px solid #DFC5E0; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; }
+    .contact-support { background: #FFFBF4; border: 1.5px solid var(--border-gold); border-radius: 14px; padding: 14px; }
 
     .bottom-nav {
       position: fixed;
@@ -538,6 +575,15 @@
     <button class="lang-btn" id="langToggle" onclick="toggleLang()">English</button>
   </header>
 
+  <!-- INSTALL APP BANNER -->
+  <div class="install-bar" id="installBanner">
+    <div class="install-bar-text">📲 మీ ఫోన్‌లో యాప్‌లా సేవ్ చేసుకోండి</div>
+    <div class="install-bar-actions">
+      <button class="btn-install-sm" onclick="triggerInstall()">Install App</button>
+      <button class="btn-close-sm" onclick="document.getElementById('installBanner').style.display='none'">✕</button>
+    </div>
+  </div>
+
   <main class="container">
 
     <!-- ==================== TAB 1: HOME ==================== -->
@@ -546,7 +592,7 @@
       <!-- HERO -->
       <div class="hero-card">
         <div class="hero-img-wrap">
-          <img class="smart-img" src="./hero.jpg" data-fallback="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Elite Glam Studio & Fancy Collections" />
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Elite Glam Studio & Fancy Collections" />
           <div class="hero-badge" data-te="👑 మహిళల ప్రత్యేక స్టూడియో • శ్యామల నగర్, గుంటూరు" data-en="👑 Exclusive Ladies Studio • Syamala Nagar, Guntur">👑 మహిళల ప్రత్యేక స్టూడియో • శ్యామల నగర్, గుంటూరు</div>
         </div>
         <div class="hero-body">
@@ -572,7 +618,7 @@
 
       <!-- SECTION HEADING: SERVICES -->
       <div class="section-head-card">
-        <img class="section-head-thumb smart-img" src="./hero.jpg" data-fallback="https://images.unsplash.com/photo-1530983861141-cbcb97b0a1fc?auto=format&fit=crop&w=600&q=80" alt="Our Services" />
+        <img class="section-head-thumb" src="https://images.unsplash.com/photo-1530983861141-cbcb97b0a1fc?auto=format&fit=crop&w=600&q=80" alt="Our Services" />
         <div>
           <h2 data-te="✨ మా ప్రత్యేక సేవలు" data-en="✨ Our Signature Services">✨ మా ప్రత్యేక సేవలు</h2>
           <p data-te="ఒకే చోట పూర్తి బ్రైడల్, జ్యువెలరీ, సారీస్ & డిజైనర్ బొటిక్ సేవలు" data-en="Beauty, Jewellery, Sarees & Dresses, and Designer Boutique Under One Roof">ఒకే చోట పూర్తి బ్రైడల్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్ సేవలు</p>
@@ -581,7 +627,7 @@
 
       <!-- SERVICE 1: BEAUTY & BRIDAL SERVICES -->
       <div class="wing-card">
-        <img class="wing-photo smart-img" src="./parlour.jpg" data-fallback="https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=1200&q=80" alt="Beauty & Bridal Services" />
+        <img class="wing-photo" src="https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=1200&q=80" alt="Beauty & Bridal Services" />
         <div class="wing-content">
           <span class="wing-pill" data-te="మహిళలకు మాత్రమే" data-en="Ladies Only">మహిళలకు మాత్రమే</span>
           <h3>💄 Beauty &amp; Bridal Services</h3>
@@ -599,13 +645,12 @@
               <span>హెయిర్ స్పా &amp; స్టైలింగ్</span>
             </div>
           </div>
-          <a class="btn btn-wa btn-full" href="https://wa.me/917013644335?text=నమస్కారం!%20Beauty%20%26%20Bridal%20Services%20వివరాలు%20మరియు%20బుకింగ్%20కావాలి." target="_blank" rel="noopener">💬 Beauty &amp; Bridal బుకింగ్ (WhatsApp)</a>
         </div>
       </div>
 
       <!-- SERVICE 2: JEWELLERY -->
       <div class="wing-card">
-        <img class="wing-photo smart-img" src="./jewellery.jpg" data-fallback="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1200&q=80" alt="Jewellery" />
+        <img class="wing-photo" src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1200&q=80" alt="Jewellery" />
         <div class="wing-content">
           <span class="wing-pill" data-te="1-గ్రామ్ గోల్డ్ & ఫ్యాన్సీ" data-en="1-Gram Gold & Fancy">1-గ్రామ్ గోల్డ్ &amp; ఫ్యాన్సీ</span>
           <h3>💎 Jewellery</h3>
@@ -623,13 +668,12 @@
               <span>బ్యాంగిల్స్ &amp; రింగ్స్</span>
             </div>
           </div>
-          <a class="btn btn-wa btn-full" href="https://wa.me/917013644335?text=నమస్కారం!%20Jewellery%20కలెక్షన్స్%20వివరాలు%20కావాలి." target="_blank" rel="noopener">💬 Jewellery విచారణ (WhatsApp)</a>
         </div>
       </div>
 
       <!-- SERVICE 3: SAREES AND DRESSES -->
       <div class="wing-card">
-        <img class="wing-photo smart-img" src="./sarees.jpg" data-fallback="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1200&q=80" alt="Sarees and Dresses" />
+        <img class="wing-photo" src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1200&q=80" alt="Sarees and Dresses" />
         <div class="wing-content">
           <span class="wing-pill" data-te="లేటెస్ట్ ఫ్యాషన్ కలెక్షన్స్" data-en="Latest Fashion Collections">లేటెస్ట్ ఫ్యాషన్ కలెక్షన్స్</span>
           <h3>👗 Sarees and Dresses</h3>
@@ -647,13 +691,12 @@
               <span>డ్రెస్సులు &amp; కుర్తీస్</span>
             </div>
           </div>
-          <a class="btn btn-wa btn-full" href="https://wa.me/917013644335?text=నమస్కారం!%20Sarees%20and%20Dresses%20కలెక్షన్స్%20వివరాలు%20కావాలి." target="_blank" rel="noopener">💬 Sarees &amp; Dresses విచారణ (WhatsApp)</a>
         </div>
       </div>
 
       <!-- SERVICE 4: DESIGNER BOUTIQUE -->
       <div class="wing-card">
-        <img class="wing-photo smart-img" src="./boutique.jpg" data-fallback="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80" alt="Designer Boutique" />
+        <img class="wing-photo" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80" alt="Designer Boutique" />
         <div class="wing-content">
           <span class="wing-pill" data-te="కస్టమ్ టైలరింగ్ & మగ్గం వర్క్" data-en="Custom Tailoring & Maggam Work">కస్టమ్ టైలరింగ్ &amp; మగ్గం వర్క్</span>
           <h3>🧵 Designer Boutique</h3>
@@ -671,7 +714,6 @@
               <span>కస్టమ్ టైలరింగ్</span>
             </div>
           </div>
-          <a class="btn btn-wa btn-full" href="https://wa.me/917013644335?text=నమస్కారం!%20Designer%20Boutique%20మగ్గం%20వర్క్%20/%20టైలరింగ్%20వివరాలు%20కావాలి." target="_blank" rel="noopener">💬 Designer Boutique విచారణ (WhatsApp)</a>
         </div>
       </div>
 
@@ -691,7 +733,7 @@
         </div>
 
         <div class="pkg-group-title">
-          <img class="pkg-sub-thumb smart-img" src="./parlour.jpg" data-fallback="https://images.unsplash.com/photo-1522335789203-9ed902846671?auto=format&fit=crop&w=400&q=80" alt="Beauty" />
+          <img class="pkg-sub-thumb" src="https://images.unsplash.com/photo-1522335789203-9ed902846671?auto=format&fit=crop&w=400&q=80" alt="Beauty" />
           <span>💄 Beauty &amp; Bridal Services</span>
         </div>
         <div class="pkg-item">
@@ -708,7 +750,7 @@
         </div>
 
         <div class="pkg-group-title">
-          <img class="pkg-sub-thumb smart-img" src="./jewellery.jpg" data-fallback="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=400&q=80" alt="Jewellery" />
+          <img class="pkg-sub-thumb" src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=400&q=80" alt="Jewellery" />
           <span>💎 Jewellery</span>
         </div>
         <div class="pkg-item">
@@ -721,7 +763,7 @@
         </div>
 
         <div class="pkg-group-title">
-          <img class="pkg-sub-thumb smart-img" src="./sarees.jpg" data-fallback="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=400&q=80" alt="Sarees" />
+          <img class="pkg-sub-thumb" src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=400&q=80" alt="Sarees" />
           <span>👗 Sarees and Dresses</span>
         </div>
         <div class="pkg-item">
@@ -734,7 +776,7 @@
         </div>
 
         <div class="pkg-group-title">
-          <img class="pkg-sub-thumb smart-img" src="./boutique.jpg" data-fallback="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80" alt="Boutique" />
+          <img class="pkg-sub-thumb" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80" alt="Boutique" />
           <span>🧵 Designer Boutique</span>
         </div>
         <div class="pkg-item">
@@ -759,7 +801,7 @@
         <button class="btn btn-wa btn-full" onclick="sendPackageWhatsApp()">💬 ఈ ప్యాకేజీ WhatsApp లో వెరిఫై &amp; బుక్ చేయండి</button>
       </div>
 
-      <!-- CONTACT ROUTING CARD -->
+      <!-- CONTACT CARD -->
       <div class="contact-card">
         <div class="contact-head">
           <img class="section-head-thumb" src="./1798587940306.png" alt="Elite Glam Studio" />
@@ -778,12 +820,12 @@
           </div>
         </div>
 
-        <div class="contact-tech">
-          <div style="font-weight:800;color:var(--plum-dark);">🛠️ యాప్ / టెక్నికల్ సపోర్ట్ మాత్రమే:</div>
-          <div style="margin-top:4px;font-weight:700;">
+        <div class="contact-support">
+          <div style="font-size:15px;font-weight:800;color:var(--plum-dark);margin-bottom:4px;">🤝 Support</div>
+          <div style="font-size:18px;font-weight:800;color:var(--plum);">
             <a href="tel:+916302682115" style="color:var(--plum);text-decoration:none;">📞 +91 6302682115</a>
             &nbsp;|&nbsp;
-            <a href="https://wa.me/916302682115?text=Elite%20Glam%20App%20Technical%20Support:" target="_blank" rel="noopener" style="color:var(--wa-dark);text-decoration:none;">💬 Tech WhatsApp</a>
+            <a href="https://wa.me/916302682115?text=నమస్కారం%20Elite%20Glam%20Studio%20Support:" target="_blank" rel="noopener" style="color:var(--wa-dark);text-decoration:none;">💬 WhatsApp</a>
           </div>
         </div>
       </div>
@@ -800,7 +842,7 @@
       </div>
 
       <div class="card">
-        <img class="card-banner smart-img" src="./parlour.jpg" data-fallback="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80" alt="VIP Loyalty Banner" />
+        <img class="card-banner" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80" alt="VIP Loyalty Banner" />
         <label style="display:block;font-weight:800;margin-bottom:8px;">మీ 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి:</label>
         <input type="tel" id="loyaltyPhone" class="input-field" maxlength="10" placeholder="ఉదా: 9848012345" />
         <button class="btn btn-plum btn-full" onclick="checkLoyalty()">🔍 నా స్టాంపులు &amp; వాలెట్ చూడండి</button>
@@ -824,7 +866,7 @@
     <!-- ==================== TAB 3: TAILORING ORDER TRACKER ==================== -->
     <section id="tab-track" class="tab-section">
       <div class="section-head-card">
-        <img class="section-head-thumb smart-img" src="./boutique.jpg" data-fallback="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Order Tracker" />
+        <img class="section-head-thumb" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Order Tracker" />
         <div>
           <h2 data-te="🧵 Designer Boutique ఆర్డర్ ట్రాకర్" data-en="🧵 Designer Boutique Order Tracker">🧵 Designer Boutique ఆర్డర్ ట్రాకర్</h2>
           <p data-te="మీ బ్లౌజ్ / డ్రెస్ ఏ దశలో ఉందో ఇప్పుడే చూడండి" data-en="Check live stitching progress of your blouse or dress">మీ బ్లౌజ్ / డ్రెస్ ఏ దశలో ఉందో ఇప్పుడే చూడండి</p>
@@ -832,7 +874,7 @@
       </div>
 
       <div class="card">
-        <img class="card-banner smart-img" src="./boutique.jpg" data-fallback="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80" alt="Designer Boutique Banner" />
+        <img class="card-banner" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80" alt="Designer Boutique Banner" />
         <label style="display:block;font-weight:800;margin-bottom:8px;">ఆర్డర్ ID లేదా మొబైల్ నంబర్ నమోదు చేయండి:</label>
         <input type="text" id="trackQuery" class="input-field" placeholder="ఉదా: EGS-101 లేదా 9848012345" />
         <button class="btn btn-plum btn-full" onclick="trackOrder()">📍 ఆర్డర్ స్టేటస్ చూడండి</button>
@@ -947,15 +989,33 @@
     let currentLang = "te";
     let isSpinning = false;
     let currentRotation = 0;
+    let deferredPrompt = null;
 
-    document.querySelectorAll('.smart-img').forEach(img => {
-      const fallback = img.getAttribute('data-fallback');
-      img.addEventListener('error', () => {
-        if (fallback && img.src !== fallback) {
-          img.src = fallback;
-        }
-      });
+    // PWA Install Handler
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      const b = document.getElementById('installBanner');
+      if (b) b.style.display = 'none';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const b = document.getElementById('installBanner');
+      if (b) b.style.display = 'flex';
     });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          document.getElementById('installBanner').style.display = 'none';
+        }
+        deferredPrompt = null;
+      } else {
+        alert("యాప్ ఇన్‌స్టాల్ చేయడానికి:\nChrome పైనున్న మూడు చుక్కలు (⋮) నొక్కి → 'Add to Home screen' లేదా 'Install app' పై క్లిక్ చేయండి.");
+      }
+    }
 
     const defaultLoyalty = {
       "9848012345": { name: "లక్ష్మి దేవి (Sample)", stamps: 3, wallet: 1500, lastWing: "Beauty & Bridal Services" }
