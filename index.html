@@ -45,12 +45,16 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.35);
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; user-select: none; -webkit-user-select: none; }
+    .brand-wrap {
+      display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+    }
     .brand-logo {
       width: 44px; height: 44px; border-radius: 50%;
-      border: 2px solid var(--gold); object-fit: cover; flex-shrink: 0; background: #000; cursor: pointer;
+      border: 2px solid var(--gold); object-fit: cover; flex-shrink: 0; background: #000;
+      pointer-events: none; -webkit-touch-callout: none; -webkit-user-drag: none;
     }
-    .brand-text { min-width: 0; }
+    .brand-text { min-width: 0; pointer-events: none; }
     .brand-title {
       font-size: 14.5px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.2;
       background: linear-gradient(90deg, #F6E27A, #D4AF37, #FFF1A8);
@@ -189,10 +193,10 @@
 </head>
 <body>
 
-  <!-- Top Sticky Brand Bar (Long Press Logo 2s -> Admin Login) -->
+  <!-- Top Sticky Brand Bar (2s Long Press OR 5 Quick Taps -> Admin Login) -->
   <header class="topbar">
     <div class="brand-wrap" id="secretAdminTrigger">
-      <img src="./1798587940306.png" alt="Elite Glam Studio Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <img src="./1798587940306.png" alt="Elite Glam Studio Logo" class="brand-logo" draggable="false" onerror="this.style.display='none'" />
       <div class="brand-text">
         <div class="brand-title">ELITE GLAM STUDIO &amp; FANCY COLLECTIONS</div>
         <div class="brand-sub"><span class="live-dot"></span><span data-i18n="loc_short">శ్యామల నగర్ • గుంటూరు</span></div>
@@ -427,21 +431,42 @@
     const WA_NUMBER = '917013644335';
     const STORAGE_KEY = 'egs_stock_v3';
 
-    /* Secret 2-Second Long Press on Studio Logo -> Opens Admin Login */
-    (function setupSecretLongPress() {
+    /* Secret 2-Second Long Press OR 5 Quick Taps on Top-Left Brand -> Opens Admin Login */
+    (function setupSecretAdmin() {
       const el = document.getElementById('secretAdminTrigger');
       let timer = null;
-      const start = () => {
-        timer = setTimeout(() => { window.location.href = './admin.html'; }, 2000);
+      let tapCount = 0;
+      let tapTimer = null;
+
+      el.addEventListener('contextmenu', e => e.preventDefault());
+
+      const startHold = (e) => {
+        if (e.type === 'touchstart') e.preventDefault();
+        timer = setTimeout(() => { window.location.href = './admin.html'; }, 1800);
       };
-      const cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
-      el.addEventListener('touchstart', start, { passive: true });
-      el.addEventListener('touchend', cancel);
-      el.addEventListener('touchcancel', cancel);
-      el.addEventListener('touchmove', cancel);
-      el.addEventListener('mousedown', start);
-      el.addEventListener('mouseup', cancel);
-      el.addEventListener('mouseleave', cancel);
+      const endHold = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+      };
+
+      el.addEventListener('touchstart', startHold, { passive: false });
+      el.addEventListener('touchend', () => {
+        endHold();
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 5) { tapCount = 0; window.location.href = './admin.html'; }
+        else { tapTimer = setTimeout(() => { tapCount = 0; }, 1800); }
+      });
+      el.addEventListener('touchcancel', endHold);
+      el.addEventListener('touchmove', endHold);
+      el.addEventListener('mousedown', startHold);
+      el.addEventListener('mouseup', endHold);
+      el.addEventListener('mouseleave', endHold);
+      el.addEventListener('click', () => {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 5) { tapCount = 0; window.location.href = './admin.html'; }
+        else { tapTimer = setTimeout(() => { tapCount = 0; }, 1800); }
+      });
     })();
 
     const CATEGORY_META = {
