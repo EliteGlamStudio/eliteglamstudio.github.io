@@ -16,7 +16,7 @@ body{font-family:'Noto Sans Telugu','Poppins',sans-serif;background:var(--bg);co
 a{color:inherit;text-decoration:none}
 button,input,select{font-family:inherit}
 
-#installBar{display:none;background:linear-gradient(90deg,var(--blk),var(--blk2));color:#FFF8E7;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px solid rgba(212,175,55,.55);font-size:14px;font-weight:600}
+#installBar{display:none;background:linear-gradient(90deg,#0A0809,#1C171A);color:#FFF8E7;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px solid rgba(212,175,55,.55);font-size:14px;font-weight:600}
 #installBar button{background:linear-gradient(135deg,#F6E27A,#C99726);color:#0A0809;border:none;padding:7px 14px;border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
 
 .topbar{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,#080607 0%,#141012 100%);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px solid rgba(212,175,55,.6);box-shadow:0 4px 16px rgba(0,0,0,.4)}
@@ -32,10 +32,9 @@ button,input,select{font-family:inherit}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .3s ease-in-out;pointer-events:none}
 .hero-slide.active{opacity:1;pointer-events:auto}
 .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,9,.28) 0%,rgba(10,8,9,.04) 38%,rgba(10,8,9,.56) 70%,rgba(10,8,9,.94) 100%)}
-.hero-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:3}
-.rating-pill{background:rgba(10,8,9,.82);backdrop-filter:blur(6px);border:1px solid rgba(212,175,55,.7);color:#FCE797;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.hero-dots{display:flex;gap:6px;background:rgba(10,8,9,.7);padding:6px 10px;border-radius:999px;border:1px solid rgba(212,175,55,.3)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,9,.12) 0%,rgba(10,8,9,.02) 40%,rgba(10,8,9,.56) 72%,rgba(10,8,9,.94) 100%)}
+.hero-top{position:absolute;top:12px;right:12px;display:flex;justify-content:flex-end;align-items:center;z-index:3}
+.hero-dots{display:flex;gap:6px;background:rgba(10,8,9,.7);padding:6px 10px;border-radius:999px;border:1px solid rgba(212,175,55,.45)}
 .hero-dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45);transition:.25s;cursor:pointer}
 .hero-dot.active{width:22px;background:var(--gold2)}
 .hero-bottom{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;text-align:center}
@@ -49,18 +48,19 @@ button,input,select{font-family:inherit}
 .tab-pane{display:none}
 .tab-pane.active{display:block}
 .info-strip{background:#FFFDF9;border:1.5px solid var(--border);border-radius:16px;padding:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:16px}
+.rating-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0A0809,#1C171A);color:#F6E27A;border:1.5px solid var(--gold);padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:800;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,.16)}
 .info-strip p{font-size:14.5px;line-height:1.65;color:#1F171B;font-weight:700}
 .maps-link{display:inline-block;margin-top:7px;color:var(--gold-dark);font-weight:800;font-size:15px;text-decoration:underline}
 
-.sec-banner{background:linear-gradient(135deg,var(--blk),var(--blk2));border:1.5px solid var(--gold);border-radius:16px;padding:15px 14px;text-align:center;margin:16px 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.sec-banner{background:linear-gradient(135deg,#0A0809,#1C171A);border:1.5px solid var(--gold);border-radius:16px;padding:15px 14px;text-align:center;margin:16px 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .sec-banner h2{font-size:20px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
 .sec-banner p{font-size:14px;color:#F5E8D3;margin-top:5px;font-weight:600;line-height:1.5}
 
 .svc-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.svc-head{background:linear-gradient(135deg,var(--blk),var(--blk2));padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--gold)}
+.svc-head{background:linear-gradient(135deg,#0A0809,#1C171A);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--gold)}
 .svc-head-l{display:flex;align-items:center;gap:9px;min-width:0}
 .svc-num{background:linear-gradient(135deg,#F6E27A,#C99726);color:#0A0809;font-weight:800;font-size:13.5px;padding:4px 10px;border-radius:999px;flex-shrink:0}
-.svc-head h3{font-family:'Cinzel','Noto Sans Telugu',serif;font-size:17.5px;font-weight:800;color:#FFF5D6;line-height:1.22}
+.svc-head h3{font-family:'Cinzel','Noto Sans Telugu',serif;font-size:16.5px;font-weight:800;color:#FFF5D6;line-height:1.22}
 .svc-pill{border:1px solid rgba(246,226,122,.7);color:#F6E27A;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .svc-hero{width:100%;height:230px;object-fit:cover;object-position:center 20%;display:block;background:#0A0809}
 .svc-body{padding:14px}
@@ -72,25 +72,25 @@ button,input,select{font-family:inherit}
 .sub-tile span{display:block;padding:8px 5px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.32}
 
 .calc-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:15px;margin:18px 0;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.calc-title{font-size:19px;font-weight:800;color:var(--blk);margin-bottom:5px}
+.calc-title{font-size:19px;font-weight:800;color:#0A0809;margin-bottom:5px}
 .calc-sub{font-size:14px;color:var(--muted);margin-bottom:14px;font-weight:600;line-height:1.5}
 .cat-box{border:1.5px solid #E5D5BE;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#FFFDF9}
-.cat-head{background:linear-gradient(135deg,var(--blk),var(--blk2));padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--gold)}
+.cat-head{background:linear-gradient(135deg,#0A0809,#1C171A);padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--gold)}
 .cat-head img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1.5px solid var(--gold2);flex-shrink:0}
 .cat-kicker{font-size:11.5px;font-weight:800;color:var(--gold2);letter-spacing:.7px}
-.cat-name{font-size:16.5px;font-weight:800;color:#fff}
+.cat-name{font-size:16px;font-weight:800;color:#fff}
 .cat-items{padding:6px 10px}
 .pkg-row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #F2E7D8;cursor:pointer}
 .pkg-row:last-child{border-bottom:none}
-.pkg-row input{width:20px;height:20px;accent-color:var(--blk);flex-shrink:0}
+.pkg-row input{width:20px;height:20px;accent-color:#0A0809;flex-shrink:0}
 .pkg-row img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1px solid #E5D5BE}
 .pkg-name{flex:1;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35}
-.pkg-price{font-size:14.5px;font-weight:800;color:var(--blk);background:#FBF3E6;padding:5px 9px;border-radius:9px;white-space:nowrap;border:1px solid #E8D5BC}
-.calc-summary{background:linear-gradient(135deg,var(--blk),var(--blk2));color:#FFF8E7;border:1.5px solid var(--gold);border-radius:14px;padding:15px;margin-top:12px}
+.pkg-price{font-size:14.5px;font-weight:800;color:#0A0809;background:#FBF3E6;padding:5px 9px;border-radius:9px;white-space:nowrap;border:1px solid #E8D5BC}
+.calc-summary{background:linear-gradient(135deg,#0A0809,#1C171A);color:#FFF8E7;border:1.5px solid var(--gold);border-radius:14px;padding:15px;margin-top:12px}
 .calc-line{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;font-weight:600}
 .calc-total{font-size:20px;font-weight:800;color:var(--gold2);border-top:1px solid rgba(255,255,255,.22);padding-top:8px;margin-top:7px}
 
-.contact-card{background:linear-gradient(135deg,var(--blk),var(--blk2));color:#FFF8E7;border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
+.contact-card{background:linear-gradient(135deg,#0A0809,#1C171A);color:#FFF8E7;border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
 .contact-card h3{color:var(--gold2);font-size:18.5px;margin-bottom:12px}
 .c-row{display:flex;flex-direction:column;gap:10px}
 .c-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:13px;font-weight:800;font-size:15.5px}
@@ -100,24 +100,24 @@ button,input,select{font-family:inherit}
 .c-insta{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;font-size:14.5px}
 
 .box{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
-.box h3{font-size:18.5px;font-weight:800;color:var(--blk);margin-bottom:9px}
+.box h3{font-size:18.5px;font-weight:800;color:#0A0809;margin-bottom:9px}
 .box-sub{font-size:14.5px;color:var(--muted);margin-bottom:12px;line-height:1.55;font-weight:600}
 .field{width:100%;padding:12px 13px;border:1.5px solid #D8C5AD;border-radius:12px;font-size:15.5px;margin-bottom:11px;background:#FFFDF9}
-.btn-blk{width:100%;background:linear-gradient(135deg,var(--blk),var(--blk2));color:var(--gold2);border:1.5px solid var(--gold);padding:13px;border-radius:13px;font-weight:800;font-size:15.5px;cursor:pointer}
+.btn-blk{width:100%;background:linear-gradient(135deg,#0A0809,#1C171A);color:var(--gold2);border:1.5px solid var(--gold);padding:13px;border-radius:13px;font-weight:800;font-size:15.5px;cursor:pointer}
 .vip-card{background:linear-gradient(135deg,#080607,#1F1A1D,#0E0B0D);color:#FFF5D6;border:2px solid var(--gold);border-radius:18px;padding:16px;margin-top:14px;font-size:15px}
 .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
 .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(246,226,122,.5);display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.06)}
 .stamp.done{background:linear-gradient(135deg,#F6E27A,#C99726);color:#0A0809;border-style:solid;font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}
 .step{background:#F4EFE8;border-radius:10px;padding:8px 3px;text-align:center;font-size:11.5px;font-weight:800;color:#5B5054}
-.step.on{background:linear-gradient(135deg,var(--blk),var(--blk2));color:var(--gold2)}
+.step.on{background:linear-gradient(135deg,#0A0809,#1C171A);color:var(--gold2)}
 .wheel-wrap{position:relative;width:270px;height:270px;margin:14px auto}
-.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--blk);z-index:5}
+.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #0A0809;z-index:5}
 #wheelCanvas{width:270px;height:270px;border-radius:50%;border:5px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.28)}
 
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:120;background:#0A0809;border-top:1.5px solid rgba(212,175,55,.55);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px 10px;box-shadow:0 -4px 16px rgba(0,0,0,.22)}
 .nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:800;color:#D8C9A8;cursor:pointer;padding:5px 2px;border-radius:10px}
-.nav button.active{background:rgba(212,175,55,.18);color:var(--gold2)}
+.nav button.active{background:rgba(212,175,55,.2);color:var(--gold2)}
 .nav button span.ic{font-size:22px;line-height:1.1}
 </style>
 </head>
@@ -139,7 +139,6 @@ button,input,select{font-family:inherit}
   <button class="lang-btn" id="langToggle" onclick="toggleLang()">English</button>
 </header>
 
-<!-- TAB 1: HOME -->
 <section id="tab-home" class="tab-pane active">
   <div class="hero-wrap" id="heroCarousel">
     <div class="hero-slide active">
@@ -155,7 +154,6 @@ button,input,select{font-family:inherit}
       <div class="hero-shade"></div>
     </div>
     <div class="hero-top">
-      <div class="rating-pill">⭐ 5.0 Google Rating • 61 Reviews</div>
       <div class="hero-dots">
         <span class="hero-dot active" onclick="goSlide(0)"></span>
         <span class="hero-dot" onclick="goSlide(1)"></span>
@@ -163,8 +161,8 @@ button,input,select{font-family:inherit}
       </div>
     </div>
     <div class="hero-bottom">
-      <div class="hero-cap" id="heroCap">✨ HD బ్రైడల్ మేకప్ &amp; లగ్జరీ బ్యూటీ స్టూడియో</div>
-      <div class="hero-tags">Beauty &amp; Bridal Services • Jewellery • Sarees and Dresses • Designer Boutique</div>
+      <div class="hero-cap" id="heroCap">✨ HD బ్రైడల్ మేకప్ &amp; బ్యూటీ పార్లర్</div>
+      <div class="hero-tags">Beauty Parlour &amp; Bridal Services • Jewellery • Sarees and Dresses • Designer Boutique</div>
       <div class="hero-btns">
         <a class="btn-wa" href="https://wa.me/917013644335?text=హలో%20Elite%20Glam%20Studio,%20నాకు%20బుకింగ్%20వివరాలు%20కావాలి" target="_blank" data-te="💬 WhatsApp బుకింగ్" data-en="💬 WhatsApp Booking">💬 WhatsApp బుకింగ్</a>
         <button class="btn-vip" onclick="switchTab('vip')" data-te="👑 నా VIP కార్డ్" data-en="👑 My VIP Card">👑 నా VIP కార్డ్</button>
@@ -174,6 +172,7 @@ button,input,select{font-family:inherit}
 
   <div class="wrap">
     <div class="info-strip">
+      <div class="rating-badge">⭐ 5.0 Google Rating • 61 Reviews</div>
       <p data-te="📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్ (రవీంద్ర నగర్), గుంటూరు – 522006" data-en="📍 1st Floor, Syamala Nagar Main Rd (Ravindra Nagar), Guntur – 522006">📍 1st Floor, శ్యామల నగర్ మెయిన్ రోడ్ (రవీంద్ర నగర్), గుంటూరు – 522006</p>
       <p data-te="🕒 సోమ–శని: 9:30 AM – 9:00 PM | ఆది: 9:30 AM – 8:00 PM" data-en="🕒 Mon–Sat: 9:30 AM – 9:00 PM | Sun: 9:30 AM – 8:00 PM">🕒 సోమ–శని: 9:30 AM – 9:00 PM | ఆది: 9:30 AM – 8:00 PM</p>
       <a class="maps-link" href="https://maps.app.goo.gl/QqniRS77aX4pqUZG9?g_st=ac" target="_blank" data-te="🗺️ Google Maps లొకేషన్ &amp; రియల్ ఫొటోలు" data-en="🗺️ Google Maps Location &amp; Real Photos">🗺️ Google Maps లొకేషన్ &amp; రియల్ ఫొటోలు</a>
@@ -181,16 +180,15 @@ button,input,select{font-family:inherit}
 
     <div class="sec-banner">
       <h2 data-te="✨ మా 4 ప్రత్యేక విభాగాలు" data-en="✨ Our 4 Signature Divisions">✨ మా 4 ప్రత్యేక విభాగాలు</h2>
-      <p data-te="ఒకే చోట బ్యూటీ &amp; బ్రైడల్ సర్వీసెస్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్" data-en="Beauty &amp; Bridal Services, Jewellery, Sarees &amp; Designer Boutique Under One Roof">ఒకే చోట బ్యూటీ &amp; బ్రైడల్ సర్వీసెస్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్</p>
+      <p data-te="ఒకే చోట బ్యూటీ పార్లర్ &amp; బ్రైడల్ సర్వీసెస్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్" data-en="Beauty Parlour &amp; Bridal Services, Jewellery, Sarees &amp; Designer Boutique Under One Roof">ఒకే చోట బ్యూటీ పార్లర్ &amp; బ్రైడల్ సర్వీసెస్, జ్యువెలరీ, సారీస్ &amp; డిజైనర్ బొటిక్</p>
     </div>
 
-    <!-- 01 Beauty & Bridal Services -->
     <div class="svc-card">
       <div class="svc-head">
-        <div class="svc-head-l"><span class="svc-num">01</span><h3>Beauty &amp; Bridal Services</h3></div>
+        <div class="svc-head-l"><span class="svc-num">01</span><h3>Beauty Parlour &amp; Bridal Services</h3></div>
         <span class="svc-pill" data-te="మహిళలకు మాత్రమే" data-en="Ladies Only">మహిళలకు మాత్రమే</span>
       </div>
-      <img class="svc-hero" src="./bridal_card.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=900'" alt="Beauty & Bridal Services">
+      <img class="svc-hero" src="./bridal_card.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=900'" alt="Beauty Parlour & Bridal Services">
       <div class="svc-body">
         <p class="svc-desc" data-te="HD &amp; ఎయిర్‌బ్రష్ బ్రైడల్ మేకప్, గోల్డ్/డైమండ్ ఫేషియల్స్, హెయిర్ స్పా &amp; స్టైలింగ్, పెడిక్యూర్, మానిక్యూర్ &amp; మెహందీ." data-en="HD &amp; Airbrush Bridal Makeup, Gold/Diamond Facials, Hair Spa &amp; Styling, Pedicure, Manicure &amp; Mehndi.">HD &amp; ఎయిర్‌బ్రష్ బ్రైడల్ మేకప్, గోల్డ్/డైమండ్ ఫేషియల్స్, హెయిర్ స్పా &amp; స్టైలింగ్, పెడిక్యూర్, మానిక్యూర్ &amp; మెహందీ.</p>
         <div class="sub-label" data-te="✦ ప్రత్యేక సేవలు" data-en="✦ Featured Services">✦ ప్రత్యేక సేవలు</div>
@@ -202,7 +200,6 @@ button,input,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- 02 Jewellery -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">02</span><h3>Jewellery</h3></div>
@@ -220,7 +217,6 @@ button,input,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- 03 Sarees and Dresses -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">03</span><h3>Sarees and Dresses</h3></div>
@@ -238,7 +234,6 @@ button,input,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- 04 Designer Boutique -->
     <div class="svc-card">
       <div class="svc-head">
         <div class="svc-head-l"><span class="svc-num">04</span><h3>Designer Boutique</h3></div>
@@ -256,13 +251,12 @@ button,input,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- Smart Bridal & Festival Package Calculator -->
     <div class="calc-card">
       <div class="calc-title" data-te="💍 స్మార్ట్ బ్రైడల్ &amp; ఫెస్టివల్ ప్యాకేజీ" data-en="💍 Smart Bridal &amp; Festival Package">💍 స్మార్ట్ బ్రైడల్ &amp; ఫెస్టివల్ ప్యాకేజీ</div>
       <div class="calc-sub" data-te="3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!" data-en="Select 3 or more services to unlock an automatic 10% combo discount!">3 లేదా అంతకంటే ఎక్కువ సేవలు ఎంచుకుంటే ఆటోమేటిక్‌గా 10% కాంబో డిస్కౌంట్!</div>
 
       <div class="cat-box">
-        <div class="cat-head"><img src="./bridal_card.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=200'"><div><div class="cat-kicker">CATEGORY 01</div><div class="cat-name">Beauty &amp; Bridal Services</div></div></div>
+        <div class="cat-head"><img src="./bridal_card.png" onerror="this.src='https://images.pexels.com/photos/28210874/pexels-photo-28210874.jpeg?auto=compress&cs=tinysrgb&w=200'"><div><div class="cat-kicker">CATEGORY 01</div><div class="cat-name">Beauty Parlour &amp; Bridal Services</div></div></div>
         <div class="cat-items">
           <label class="pkg-row"><input type="checkbox" class="pkg" value="8000" data-name="HD Bridal Makeup & Draping" onchange="calcPkg()"><img src="https://images.pexels.com/photos/14062395/pexels-photo-14062395.jpeg?auto=compress&cs=tinysrgb&w=200"><span class="pkg-name" data-te="HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్" data-en="HD Bridal Makeup &amp; Draping">HD బ్రైడల్ మేకప్ &amp; డ్రేపింగ్</span><span class="pkg-price">₹8,000</span></label>
           <label class="pkg-row"><input type="checkbox" class="pkg" value="1500" data-name="Gold Facial & Glow Pack" onchange="calcPkg()"><img src="https://images.pexels.com/photos/3762562/pexels-photo-3762562.jpeg?auto=compress&cs=tinysrgb&w=200"><span class="pkg-name" data-te="గోల్డ్ ఫేషియల్ &amp; గ్లో ప్యాక్" data-en="Gold Facial &amp; Glow Pack">గోల్డ్ ఫేషియల్ &amp; గ్లో ప్యాక్</span><span class="pkg-price">₹1,500</span></label>
@@ -302,7 +296,6 @@ button,input,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- Contact Card -->
     <div class="contact-card">
       <h3 data-te="📞 సంప్రదించండి — Elite Glam Studio" data-en="📞 Contact Elite Glam Studio">📞 సంప్రదించండి — Elite Glam Studio</h3>
       <div class="c-row">
@@ -315,7 +308,6 @@ button,input,select{font-family:inherit}
   </div>
 </section>
 
-<!-- TAB 2: VIP CARD -->
 <section id="tab-vip" class="tab-pane">
   <div class="wrap">
     <div class="box">
@@ -328,7 +320,6 @@ button,input,select{font-family:inherit}
   </div>
 </section>
 
-<!-- TAB 3: BOUTIQUE TRACKER -->
 <section id="tab-track" class="tab-pane">
   <div class="wrap">
     <div class="box">
@@ -341,7 +332,6 @@ button,input,select{font-family:inherit}
   </div>
 </section>
 
-<!-- TAB 4: SPIN & WIN -->
 <section id="tab-spin" class="tab-pane">
   <div class="wrap">
     <div class="box" style="text-align:center">
@@ -355,7 +345,6 @@ button,input,select{font-family:inherit}
   </div>
 </section>
 
-<!-- TAB 5: STAFF ADMIN -->
 <section id="tab-admin" class="tab-pane">
   <div class="wrap">
     <div class="box" id="adminLock">
@@ -408,8 +397,8 @@ button,input,select{font-family:inherit}
 const WA_MAIN='917013644335';
 let lang='te',curSlide=0,deferredPrompt=null;
 const CAPS={
-  te:['✨ HD బ్రైడల్ మేకప్ & లగ్జరీ బ్యూటీ స్టూడియో','💎 1-గ్రామ్ గోల్డ్ & టెంపుల్ బ్రైడల్ జ్యువెలరీ','👗 పట్టు సారీస్, డిజైనర్ డ్రెస్సులు & బొటిక్'],
-  en:['✨ HD Bridal Makeup & Luxury Beauty Studio','💎 1-Gram Gold & Temple Bridal Jewellery','👗 Pattu Sarees, Designer Dresses & Boutique']
+  te:['✨ HD బ్రైడల్ మేకప్ & బ్యూటీ పార్లర్','💎 1-గ్రామ్ గోల్డ్ & టెంపుల్ బ్రైడల్ జ్యువెలరీ','👗 పట్టు సారీస్, డిజైనర్ డ్రెస్సులు & బొటిక్'],
+  en:['✨ HD Bridal Makeup & Beauty Parlour','💎 1-Gram Gold & Temple Bridal Jewellery','👗 Pattu Sarees, Designer Dresses & Boutique']
 };
 function goSlide(n){
   const slides=document.querySelectorAll('.hero-slide'),dots=document.querySelectorAll('.hero-dot');
