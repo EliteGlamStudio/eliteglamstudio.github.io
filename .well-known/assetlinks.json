@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.eliteglamstudio.twa",
+      "sha256_cert_fingerprints": [
+        "DA:7E:B6:1E:50:74:81:B3:B0:16:F2:65:F1:DF:BE:33:2C:52:57:4B:71:2E:ED:0B:E8:FF:0C:CF:15:FC:5C:0E"
+      ]
+    }
+  }
+]
